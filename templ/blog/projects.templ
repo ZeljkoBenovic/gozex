@@ -1,76 +1,158 @@
 package blog
 
 import (
-    "strconv"
-    "strings"
+	"strconv"
+	"strings"
 )
+
+func uniqueProjectKinds(projects []GitHubProject) []string {
+	seen := make(map[string]bool)
+	kinds := []string{"all"}
+	for _, p := range projects {
+		if p.Kind != "" && !seen[p.Kind] {
+			seen[p.Kind] = true
+			kinds = append(kinds, p.Kind)
+		}
+	}
+	return kinds
+}
+
+func totalStars(projects []GitHubProject) int {
+	sum := 0
+	for _, p := range projects {
+		sum += p.Stars
+	}
+	return sum
+}
+
+templ ProjectCard(p GitHubProject) {
+<div class="proj-card"
+     data-proj={ strings.ToLower(p.Name) }
+     data-name={ strings.ToLower(p.Name) }
+     data-kind={ strings.ToLower(p.Kind) }
+     data-desc={ strings.ToLower(p.Description) }>
+    <div class="proj-top">
+        <span><span style="color:var(--text-dim)">{ p.Kind }/</span><strong style="color:var(--text)">{ p.Name }</strong></span>
+        <div style="display:flex;align-items:center;gap:10px;">
+            if p.Stars > 0 {
+                <span style="color:var(--cyan);font-size:11px;">★ { strconv.Itoa(p.Stars) }</span>
+            }
+            <a href={ templ.SafeURL(p.ProjectURL) } target="_blank" rel="noopener noreferrer" style="color:var(--text-dim);font-size:11px;text-decoration:none;">github ↗</a>
+        </div>
+    </div>
+    <p style="font-size:12.5px;line-height:1.55;color:var(--text-muted);">{ p.Description }</p>
+    <div class="proj-pod-bar">
+        <div class="pod-cluster">
+            <span style="color:var(--text-dim)">PODS:</span>
+            <span class="pod-hex" data-pod="p0" title="Click to kill &amp; recreate pod">p0</span>
+            <span class="pod-hex" data-pod="p1" title="Click to kill &amp; recreate pod">p1</span>
+            <span class="pod-hex" data-pod="p2" title="Click to kill &amp; recreate pod">p2</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+            <span class="pod-ready-txt" style="color:var(--green)">Ready 3/3</span>
+            <span class="pod-restarts-txt" style="color:var(--text-dim)">restarts: 0</span>
+        </div>
+    </div>
+    <div class="proj-foot">
+        <div style="display:flex;gap:4px;flex-wrap:wrap;">
+            for _, tag := range p.Tags {
+                <span class="chip">{ strings.ToLower(tag) }</span>
+            }
+        </div>
+        <div style="display:flex;gap:5px;">
+            if p.Install != "" {
+                <button class="pill proj-desc-btn" type="button">describe</button>
+            }
+            <button class="pill proj-roll-btn" type="button">↻ rollout</button>
+        </div>
+    </div>
+    if p.Install != "" {
+        <div class="proj-describe">
+            <span>$ { p.Install }</span>
+            <button class="copy-btn" data-copy={ p.Install } type="button">copy</button>
+        </div>
+    }
+</div>
+}
 
 templ Projects(b Blog) {
 <body>
 @Nav("projects", b)
-<div class="container page-enter">
-<div class="projects-page">
+<main class="shell page-enter">
 
-    <div class="blog-page-header">
-        <div class="page-mono-label">$ kubectl get all -l owner=zex</div>
-        <h1 class="page-h1">open-source<br/><span style="color:var(--accent)">workloads</span></h1>
-    </div>
-
-    <div class="projects-search-wrap">
-        <div class="search-wrap" style="min-width:300px">
-            <span class="search-label">grep</span>
-            <input class="search-input" id="proj-search" placeholder="filter projects..." type="text"/>
+    <div class="ox-frame page-banner">
+        <div class="page-cmd">$ kubectl get all -l owner=zex --all-namespaces</div>
+        <h1 class="page-h1">open-source <span style="color:var(--cyan)">workloads</span></h1>
+        <p style="margin-top:12px;max-width:650px;font-size:14.5px;line-height:1.7;">
+            Go-native CLIs, Kubernetes plugins, exporters, and automation utilities built for real production headaches. Click any pod tile to terminate &amp; watch it self-heal, or inspect its install manifest.
+        </p>
+        <div class="page-meta-strip">
+            <span>WORKLOADS: <strong style="color:var(--text)">{ strconv.Itoa(len(b.Projects)) } Go repos</strong></span>
+            <span>TOTAL STARS: <strong style="color:var(--cyan)">★ { strconv.Itoa(totalStars(b.Projects)) }</strong></span>
+            <span>LIVE PODS: <strong style="color:var(--green)">{ strconv.Itoa(len(b.Projects) * 3) }/{ strconv.Itoa(len(b.Projects) * 3) } Ready</strong></span>
         </div>
     </div>
 
-    <div class="projects-grid" id="proj-grid">
-        for _, p := range b.Projects {
-            <a href={ templ.SafeURL(p.ProjectURL) } class="project-card"
-               target="_blank" rel="noopener noreferrer"
-               data-name={ strings.ToLower(p.Name) }
-               data-desc={ strings.ToLower(p.Description) }>
-                <div class="project-card-top">
-                    <span>
-                        <span class="project-kind">{ p.Kind }/</span><span class="project-name">{ p.Name }</span>
-                    </span>
-                    if p.Stars > 0 {
-                        <span class="project-stars">★ { strconv.Itoa(p.Stars) }</span>
+    <div class="toolbar">
+        <div class="search-box">
+            <span style="font-family:var(--font-mono);font-size:11px;color:var(--cyan)">grep</span>
+            <input id="proj-search" placeholder="filter workloads by name, kind, or description..." type="text"/>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+            <div id="proj-kind-bar" style="display:flex;gap:5px;flex-wrap:wrap;">
+                for i, kind := range uniqueProjectKinds(b.Projects) {
+                    if i == 0 {
+                        <button class="pill proj-kind-pill active" data-kind={ kind } type="button">{ kind }</button>
+                    } else {
+                        <button class="pill proj-kind-pill" data-kind={ kind } type="button">{ kind }</button>
                     }
-                </div>
-                <p class="project-desc">{ p.Description }</p>
-                <div class="project-tags">
-                    for _, tag := range p.Tags {
-                        <span class="chip">{ strings.ToLower(tag) }</span>
-                    }
-                </div>
-            </a>
-        }
-    </div>
-    <div id="proj-empty" class="blog-empty" style="display:none">
-        $ no resources found matching &quot;<span id="proj-empty-query"></span>&quot;
+                }
+            </div>
+            <button class="btn btn-cyan" id="btn-rollout-all" type="button">↻ Rollout Restart All</button>
+        </div>
     </div>
 
-</div>
-</div>
+    <div class="grid-2" id="proj-grid">
+        for _, p := range b.Projects {
+            @ProjectCard(p)
+        }
+    </div>
+    <div id="proj-empty" style="display:none;padding:22px 16px;font-family:var(--font-mono);font-size:12px;color:var(--text-dim);">
+        $ no workloads found matching &quot;<span id="proj-empty-query" style="color:var(--cyan)"></span>&quot;
+    </div>
+
+</main>
 @Footer(b)
 <script>
 (function() {
-    const cards = document.querySelectorAll('#proj-grid .project-card');
+    const cards = document.querySelectorAll('#proj-grid .proj-card');
     const input = document.getElementById('proj-search');
+    const pills = document.querySelectorAll('.proj-kind-pill');
     const empty = document.getElementById('proj-empty');
     const emptyQ = document.getElementById('proj-empty-query');
+    let activeKind = 'all';
 
-    input?.addEventListener('input', () => {
-        const q = input.value.toLowerCase();
+    function filterCards() {
+        const q = (input?.value || '').toLowerCase();
         let visible = 0;
         cards.forEach(c => {
-            const match = !q || (c.dataset.name || '').includes(q) || (c.dataset.desc || '').includes(q);
-            c.style.display = match ? '' : 'none';
-            if (match) visible++;
+            const matchQ = !q || (c.dataset.name || '').includes(q) || (c.dataset.desc || '').includes(q) || (c.dataset.kind || '').includes(q);
+            const matchK = activeKind === 'all' || c.dataset.kind === activeKind;
+            const show = matchQ && matchK;
+            c.style.display = show ? '' : 'none';
+            if (show) visible++;
         });
         if (empty) empty.style.display = visible === 0 ? '' : 'none';
-        if (emptyQ) emptyQ.textContent = input.value;
-    });
+        if (emptyQ) emptyQ.textContent = input?.value || activeKind;
+    }
+
+    input?.addEventListener('input', filterCards);
+    pills.forEach(p => p.addEventListener('click', () => {
+        pills.forEach(x => x.classList.remove('active'));
+        p.classList.add('active');
+        activeKind = p.dataset.kind;
+        filterCards();
+    }));
 })();
 </script>
 </body>

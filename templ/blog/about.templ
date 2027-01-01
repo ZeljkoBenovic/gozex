@@ -5,57 +5,106 @@ import "strings"
 templ About(b Blog) {
 <body>
 @Nav("about", b)
-<div class="container page-enter">
-<div class="about-page">
+<main class="shell page-enter">
 
-    <div class="blog-page-header">
-        <div class="page-mono-label">$ kubectl describe engineer/zeljko</div>
-        <h1 class="page-h1">resource <span style="color:var(--accent)">spec</span></h1>
-    </div>
-
-    <div class="about-section-label">## status.history</div>
-
-    <div class="timeline">
-        for _, j := range b.JobRoles {
-            <div class="timeline-entry">
-                <div class="timeline-dot"></div>
-                <div class="timeline-card">
-                    <div class="timeline-header">
-                        <div>
-                            <div class="timeline-title">{ jobTitle(j.Title) }</div>
-                            <div class="timeline-company">{ "@ " + jobCompany(j.Title) }</div>
-                        </div>
-                        <div class="timeline-date">{ j.Date }</div>
-                    </div>
-                    <ul class="timeline-bullets">
-                        for _, line := range strings.Split(j.Description, "\n") {
-                            if strings.TrimSpace(line) != "" {
-                                <li class="timeline-bullet">{ strings.TrimSpace(line) }</li>
-                            }
-                        }
-                    </ul>
+    <div class="ox-frame">
+        <div class="page-banner" style="margin-bottom:0;">
+            <div class="page-cmd">$ kubectl describe engineer/zeljko -n consensys</div>
+            <h1 class="page-h1">resource <span style="color:var(--cyan)">spec</span></h1>
+        </div>
+        <div class="about-top-grid">
+            <div style="padding:22px 28px;border-right:1px solid var(--line);">
+                <p style="font-size:15px;line-height:1.75;color:var(--text-muted);margin-bottom:16px;">
+                    { b.Bio }
+                </p>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                    <a class="btn btn-cyan" href={ templ.SafeURL(b.GitHubURL) } target="_blank" rel="noopener noreferrer">github ↗</a>
+                    <a class="btn" href={ templ.SafeURL(b.LinkedInURL) } target="_blank" rel="noopener noreferrer">linkedin</a>
+                    if b.Email != "" {
+                        <a class="btn" href={ templ.SafeURL("mailto:" + b.Email) }>email</a>
+                    }
                 </div>
             </div>
-        }
+            <div style="padding:20px 24px;background:var(--bg-deep);font-family:var(--font-mono);font-size:11.5px;line-height:1.85;">
+                <div><span style="color:var(--text-dim)">prod.role    :</span> <span style="color:var(--green)">Senior Platform Engineer @ Consensys</span></div>
+                <div><span style="color:var(--text-dim)">staging.role :</span> <span style="color:var(--amber)">Staff Platform Engineer @ Consensys</span></div>
+                <div><span style="color:var(--text-dim)">focus        :</span> <span style="color:var(--cyan)">EKS · ArgoCD · Karpenter · GLTM · Go</span></div>
+                <div><span style="color:var(--text-dim)">slo.target   :</span> <span style="color:var(--text)">100% uptime · blameless RCAs</span></div>
+            </div>
+        </div>
     </div>
 
-</div>
-</div>
+    <!-- Promotion PR Diff Banner -->
+    <div class="promo-pr-banner">
+        <div>
+            <span class="env-badge env-staging" style="margin-right:8px;"><span class="pulse-amber"></span>STAGING · CANARY</span>
+            <strong style="color:var(--text)">PR #1: Promote Staff Platform Engineer @ Consensys → production</strong>
+            <span style="color:var(--text-dim);margin-left:8px;">(+1 title, 0 regressions, all SLO checks passed)</span>
+        </div>
+        <span class="chip chip-amber">awaiting merge ✓</span>
+    </div>
+
+    <div class="sec-row" style="margin-top:10px;">
+        <span>## status.history</span>
+        <span>2017 – present</span>
+    </div>
+
+    for _, j := range b.JobRoles {
+        <div class={ "career-card", templ.KV("is-staging", j.Env == "staging"), templ.KV("is-prod", j.Env == "prod") }>
+            <div class="career-head">
+                <div>
+                    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                        <strong style="font-size:17px;color:var(--text)">{ jobTitle(j.Title) }</strong>
+                        if j.Env == "staging" {
+                            <span class="env-badge env-staging"><span class="pulse-amber"></span>deployed → staging</span>
+                        } else if j.Env == "prod" {
+                            <span class="env-badge env-prod"><span class="pulse"></span>deployed → prod · HEAD</span>
+                        }
+                    </div>
+                    <div style={ "font-family:var(--font-mono);font-size:12px;margin-top:2px;color:" + jobAccentColor(j.Env) }>
+                        { "@ " + jobCompany(j.Title) }
+                    </div>
+                </div>
+                <span style={ "font-family:var(--font-mono);font-size:11px;color:" + jobDateColor(j.Env) }>{ j.Date }</span>
+            </div>
+            <ul class="career-bullets">
+                for _, line := range strings.Split(j.Description, "\n") {
+                    if strings.TrimSpace(line) != "" {
+                        <li>{ strings.TrimSpace(line) }</li>
+                    }
+                }
+            </ul>
+        </div>
+    }
+
+</main>
 @Footer(b)
 </body>
 }
 
-// jobTitle extracts the role part before the "@" separator.
-func jobTitle(full string) string {
-    parts := strings.SplitN(full, "@", 2)
-    return strings.TrimSpace(parts[0])
+func jobAccentColor(env string) string {
+	if env == "staging" {
+		return "var(--amber)"
+	}
+	return "var(--cyan)"
 }
 
-// jobCompany extracts the company part after the "@" separator.
+func jobDateColor(env string) string {
+	if env == "staging" {
+		return "var(--amber)"
+	}
+	return "var(--text-dim)"
+}
+
+func jobTitle(full string) string {
+	parts := strings.SplitN(full, "@", 2)
+	return strings.TrimSpace(parts[0])
+}
+
 func jobCompany(full string) string {
-    parts := strings.SplitN(full, "@", 2)
-    if len(parts) < 2 {
-        return ""
-    }
-    return strings.TrimSpace(parts[1])
+	parts := strings.SplitN(full, "@", 2)
+	if len(parts) < 2 {
+		return ""
+	}
+	return strings.TrimSpace(parts[1])
 }

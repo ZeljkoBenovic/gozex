@@ -1,0 +1,137 @@
+namespace cluster
+
+// Isometric 2.5D X projection for workload and cluster plate coordinates.
+@export("iso_x")
+pub fn iso_x(u: f64, v: f64, tile_w: f64, cx: f64, pan_x: f64) -> f64 {
+    let cu = u - 3.35
+    let cv = v - 2.15
+    cx + pan_x + (cu - cv) * tile_w * 0.92
+}
+
+// Isometric 2.5D Y projection including vertical elevation offset z.
+@export("iso_y")
+pub fn iso_y(u: f64, v: f64, z: f64, tile_w: f64, cy: f64, pan_y: f64, zoom: f64) -> f64 {
+    let cu = u - 3.35
+    let cv = v - 2.15
+    let tile_h = tile_w * 0.50
+    cy + pan_y + (cu + cv) * tile_h * 0.92 - z * zoom
+}
+
+// Evaluates a 1D quadratic Bezier curve at parameter t in [0, 1].
+@export("bezier_quad")
+pub fn bezier_quad(p0: f64, p1: f64, p2: f64, t: f64) -> f64 {
+    let it = 1.0 - t
+    it * it * p0 + 2.0 * it * t * p1 + t * t * p2
+}
+
+// Smooth critically-damped interpolation step for camera pan, zoom, and lift.
+@export("spring_step")
+pub fn spring_step(cur: f64, target: f64, factor: f64) -> f64 {
+    cur + (target - cur) * factor
+}
+
+// Computes simulated Consensys RPC throughput (req/s) under nominal, chaos, or tpser load.
+@export("sample_rps")
+pub fn sample_rps(is_spike: u32, crashed: u32, wave: f64, jitter: f64) -> f64 {
+    if is_spike != 0 {
+        4600.0 + jitter * 380.0
+    } else if crashed != 0 {
+        135.0 + wave * 18.0 + jitter * 16.0
+    } else {
+        182.0 + wave * 18.0 + jitter * 16.0
+    }
+}
+
+// Computes simulated Istio mTLS p99 latency (ms).
+@export("sample_latency")
+pub fn sample_latency(is_spike: u32, crashed: u32, drifted: u32, syncing: u32, jitter: f64) -> f64 {
+    let base = if is_spike != 0 { 5.8 } else { 2.0 }
+    let c_pen = if crashed == 0 {
+        0.0
+    } else if crashed == 1 {
+        5.2
+    } else {
+        9.4
+    }
+    let d_pen = if drifted != 0 { 1.4 } else { 0.0 }
+    let s_pen = if syncing != 0 { 0.8 } else { 0.0 }
+    base + c_pen + d_pen + s_pen + jitter * 0.45
+}
+
+// Computes simulated Karpenter Spot NodePool CPU utilization (%).
+@export("sample_cpu")
+pub fn sample_cpu(is_spike: u32, spawning: u32, syncing: u32, wave: f64, jitter: f64) -> f64 {
+    let base = if is_spike != 0 { 84.0 } else { 36.0 }
+    let sp_pen = if spawning != 0 { 16.0 } else { 0.0 }
+    let sy_pen = if syncing != 0 { 8.0 } else { 0.0 }
+    let raw = base + sp_pen + sy_pen + wave * 4.0 + jitter * 3.0
+    if raw > 96.0 {
+        96.0
+    } else if raw < 8.0 {
+        8.0
+    } else {
+        raw
+    }
+}
+
+// Computes 30-day availability SLO percentage based on active cluster degradation.
+@export("slo_score")
+pub fn slo_score(crashed: u32, drifted: u32) -> f64 {
+    if crashed != 0 {
+        99.94
+    } else if drifted != 0 {
+        99.98
+    } else {
+        99.99
+    }
+}
+
+// Computes error budget burn rate multiplier.
+@export("burn_rate")
+pub fn burn_rate(crashed: u32, drifted: u32) -> f64 {
+    if crashed != 0 {
+        1.85
+    } else if drifted != 0 {
+        0.42
+    } else {
+        0.04
+    }
+}
+
+// Checks whether the Multi-AZ GLTM RF=3 ingester hash ring retains write quorum.
+@export("ring_quorum_ok")
+pub fn ring_quorum_ok(az1_down: u32, az2_down: u32) -> u32 {
+    if az1_down != 0 && az2_down != 0 {
+        0
+    } else {
+        1
+    }
+}
+
+test "isometric origin projects to center" {
+    let x = iso_x(3.35, 2.15, 80.0, 300.0, 0.0)
+    let y = iso_y(3.35, 2.15, 0.0, 80.0, 150.0, 0.0, 1.0)
+    assert x == 300.0
+    assert y == 150.0
+}
+
+test "bezier endpoints match control points" {
+    assert bezier_quad(10.0, 50.0, 90.0, 0.0) == 10.0
+    assert bezier_quad(10.0, 50.0, 90.0, 1.0) == 90.0
+}
+
+test "multi-az ring survives single az failure" {
+    assert ring_quorum_ok(0, 0) == 1
+    assert ring_quorum_ok(1, 0) == 1
+    assert ring_quorum_ok(0, 1) == 1
+    assert ring_quorum_ok(1, 1) == 0
+}
+
+test "slo and burn rate respond to failures" {
+    assert slo_score(0, 0) == 99.99
+    assert slo_score(1, 0) == 99.94
+    assert burn_rate(0, 0) == 0.04
+    assert burn_rate(1, 0) == 1.85
+}
+
+pub fn main() {}

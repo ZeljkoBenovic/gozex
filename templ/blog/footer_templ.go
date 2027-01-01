@@ -57,7 +57,7 @@ func Footer(b Blog) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 3, " · all pods reserved</span><div class=\"footer-right\"><a href=\"")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 3, " · all pods reserved</span><div style=\"display:flex;align-items:center;gap:12px;flex-wrap:wrap;\"><a href=\"")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -70,7 +70,7 @@ func Footer(b Blog) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 4, "\" class=\"footer-link\" target=\"_blank\" rel=\"noopener noreferrer\">github</a> <span style=\"color:var(--text-dim)\">·</span> <a href=\"")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 4, "\" target=\"_blank\" rel=\"noopener noreferrer\">github</a> <span style=\"color:var(--text-dim)\">·</span> <a href=\"")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -83,7 +83,7 @@ func Footer(b Blog) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 5, "\" class=\"footer-link\" target=\"_blank\" rel=\"noopener noreferrer\">linkedin</a> <span style=\"color:var(--text-dim)\">·</span><div class=\"footer-healthy\"><span class=\"pulse-wrap\"><span class=\"pulse-ring\"></span> <span class=\"pulse-dot\"></span></span> <span>healthy</span></div></div></footer>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 5, "\" target=\"_blank\" rel=\"noopener noreferrer\">linkedin</a> <span style=\"color:var(--text-dim)\">·</span> <a href=\"/404.html\">404 demo</a> <span style=\"color:var(--text-dim)\">·</span> <span style=\"display:inline-flex;align-items:center;gap:6px;color:var(--green)\"><span class=\"pulse\"></span> <span>healthy</span></span></div></footer>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}

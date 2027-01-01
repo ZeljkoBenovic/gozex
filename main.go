@@ -10,6 +10,8 @@ import (
 	"os"
 	"path"
 	"path/filepath"
+	"regexp"
+	"sort"
 	"strings"
 	"time"
 
@@ -37,27 +39,34 @@ func main() {
 		log.Fatalf("Error parsing config.yaml: %v", err)
 	}
 
-	// Build a slug→meta lookup for tags and read times.
 	metaMap := make(map[string]blog.PostMeta)
 	for _, m := range data.PostsMeta {
 		metaMap[m.Slug] = m
 	}
 
-	// Normalise site URL: strip trailing slash for consistent joining.
 	siteURL := strings.TrimRight(data.SiteURL, "/")
 
 	ctx := context.Background()
 	rootFolder := "public"
 	blogFolder := path.Join(rootFolder, "blog")
+	assetsFolder := path.Join(rootFolder, "assets")
 
-	// Render posts based on MD files in posts folder; file names must be in slug format.
 	if err := filepath.Walk("./posts/.", func(postFilePath string, info os.FileInfo, err error) error {
+		if err != nil {
+			return err
+		}
 		if info.IsDir() {
 			return nil
 		}
 
+		rawBytes, readErr := os.ReadFile(postFilePath)
+		if readErr != nil {
+			return readErr
+		}
+		rawStr := string(rawBytes)
+
 		postSlug := strings.Split(info.Name(), ".")[0]
-		postTitle := h1FromFile(postFilePath)
+		postTitle := h1FromContent(rawStr)
 		if postTitle == "" {
 			postTitle = cases.Title(language.English).String(strings.ReplaceAll(postSlug, "-", " "))
 		}
@@ -65,10 +74,12 @@ func main() {
 
 		p := blog.Post{
 			Title:    postTitle,
+			Summary:  extractDescription(rawStr),
 			Date:     info.ModTime(),
 			Slug:     postSlug,
 			FilePath: postFilePath,
 			URL:      strings.TrimPrefix(postURL, "public") + "/",
+			TOC:      extractTOC(rawStr),
 		}
 
 		if m, ok := metaMap[postSlug]; ok {
@@ -82,10 +93,18 @@ func main() {
 		log.Fatalf("could not fetch posts: %v", err)
 	}
 
-	// Create output directories.
+	// Sort newest posts first (tiebreak by slug for deterministic output).
+	sort.Slice(data.Posts, func(i, j int) bool {
+		if data.Posts[i].Date.Equal(data.Posts[j].Date) {
+			return data.Posts[i].Slug < data.Posts[j].Slug
+		}
+		return data.Posts[i].Date.After(data.Posts[j].Date)
+	})
+
 	for _, dir := range []string{
 		rootFolder,
 		blogFolder,
+		assetsFolder,
 		path.Join(rootFolder, "projects"),
 		path.Join(rootFolder, "about"),
 	} {
@@ -94,11 +113,21 @@ func main() {
 		}
 	}
 
+	// Copy frontend simulation & WASM loader runtime into public/assets/sim.js
+	simJS, err := os.ReadFile(filepath.Join("templ", "blog", "sim.js"))
+	if err != nil {
+		log.Fatalf("failed to read templ/blog/sim.js: %v", err)
+	}
+	if err := os.WriteFile(path.Join(assetsFolder, "sim.js"), simJS, 0644); err != nil {
+		log.Fatalf("failed to write public/assets/sim.js: %v", err)
+	}
+
 	// ── public/index.html ────────────────────────────────────────────────────
 	index, err := os.Create(path.Join(rootFolder, "index.html"))
 	if err != nil {
 		log.Fatalf("could not create public/index.html: %v", err)
 	}
+	defer index.Close()
 
 	homeDesc := data.SEODescription
 	if homeDesc == "" {
@@ -120,9 +149,11 @@ func main() {
 	if err != nil {
 		log.Fatalf("failed to create public/blog/index.html file: %v", err)
 	}
+	defer blogIndex.Close()
+
 	blogSEO := blog.SEOMeta{
 		Title:        "Kubernetes & Platform Engineering Blog – " + data.Name,
-		Description:  "Engineering blog covering Kubernetes operations, SRE practices, platform automation, and DevSecOps — practical insights from production at Consensys Linea and Polygon Labs.",
+		Description:  "Engineering blog covering Kubernetes operations, SRE practices, platform automation, and DevSecOps — practical insights from production at Consensys and Polygon Labs.",
 		CanonicalURL: siteURL + "/blog/",
 		OGType:       "website",
 	}
@@ -135,6 +166,8 @@ func main() {
 	if err != nil {
 		log.Fatalf("failed to create public/projects/index.html: %v", err)
 	}
+	defer projFile.Close()
+
 	projSEO := blog.SEOMeta{
 		Title:        "Open-Source Projects – " + data.Name,
 		Description:  "Open-source Go tools and Kubernetes utilities by Željko Benović — platform automation, DevSecOps, and SRE tooling.",
@@ -150,9 +183,11 @@ func main() {
 	if err != nil {
 		log.Fatalf("failed to create public/about/index.html: %v", err)
 	}
+	defer aboutFile.Close()
+
 	aboutSEO := blog.SEOMeta{
 		Title:        "About – " + data.Name,
-		Description:  "Staff Platform Engineer specializing in Kubernetes, SRE, and DevSecOps. Career history, expertise, and background.",
+		Description:  "Platform Engineer specializing in Kubernetes, SRE, and DevSecOps. Career history, expertise, and background.",
 		CanonicalURL: siteURL + "/about/",
 		OGType:       "website",
 	}
@@ -165,6 +200,8 @@ func main() {
 	if err != nil {
 		log.Fatalf("failed to create public/404.html: %v", err)
 	}
+	defer notFoundFile.Close()
+
 	notFoundSEO := blog.SEOMeta{
 		Title:       "404 – CrashLoopBackOff | " + data.Name,
 		Description: "The resource you requested does not exist in this namespace.",
@@ -175,6 +212,14 @@ func main() {
 	}
 
 	// ── Individual blog posts ────────────────────────────────────────────────
+	gm := goldmark.New(
+		goldmark.WithExtensions(extension.GFM),
+		goldmark.WithParserOptions(
+			parser.WithAttribute(),
+			parser.WithAutoHeadingID(),
+		),
+	)
+
 	for i, post := range data.Posts {
 		dir := path.Join(blogFolder, post.Date.Format("2006/01/02"), post.Slug)
 		if err = os.MkdirAll(dir, 0755); err != nil && !errors.Is(err, os.ErrNotExist) {
@@ -192,19 +237,13 @@ func main() {
 			log.Fatalf("failed to read post content: %v", err)
 		}
 
-		gm := goldmark.New(
-			goldmark.WithExtensions(extension.GFM),
-			goldmark.WithParserOptions(
-				parser.WithAttribute(),
-			),
-		)
 		var buf bytes.Buffer
 		if err := gm.Convert(postContent, &buf); err != nil {
 			log.Fatalf("failed to convert markdown to HTML: %v", err)
 		}
 
 		postURL := siteURL + post.URL
-		postDesc := extractDescription(string(postContent))
+		postDesc := post.Summary
 		postSEO := blog.SEOMeta{
 			Title:        post.Title + " – " + data.Name,
 			Description:  postDesc,
@@ -213,7 +252,6 @@ func main() {
 			JSONLD:       blogPostingJSONLD(post, data, postURL, postDesc, siteURL),
 		}
 
-		// Compute prev/next (by index position).
 		var prevPost, nextPost blog.Post
 		if i > 0 {
 			prevPost = data.Posts[i-1]
@@ -226,28 +264,58 @@ func main() {
 		if err = blog.Index(postSEO, data, posts.Post(content, post, data, prevPost, nextPost)).Render(ctx, outFile); err != nil {
 			log.Fatalf("failed to write output file: %v", err)
 		}
+		_ = outFile.Close()
 	}
 
-	// Generate robots.txt and sitemap.xml.
 	generateRobotsTxt(rootFolder, siteURL)
 	if siteURL != "" {
 		generateSitemap(rootFolder, siteURL, data.Posts)
 	}
 }
 
-// h1FromFile reads a Markdown file and returns the text of the first H1 heading.
-func h1FromFile(filePath string) string {
-	raw, err := os.ReadFile(filePath)
-	if err != nil {
-		return ""
-	}
-	for _, line := range strings.Split(string(raw), "\n") {
+func h1FromContent(raw string) string {
+	for _, line := range strings.Split(raw, "\n") {
 		line = strings.TrimSpace(line)
 		if strings.HasPrefix(line, "# ") {
 			return strings.TrimSpace(strings.TrimPrefix(line, "# "))
 		}
 	}
 	return ""
+}
+
+var nonSlugChars = regexp.MustCompile(`[^a-z0-9\- ]+`)
+
+// goldmarkAutoID approximates goldmark's AutoHeadingID slugification for H2 TOC links.
+func goldmarkAutoID(title string) string {
+	s := strings.ToLower(strings.TrimSpace(title))
+	s = nonSlugChars.ReplaceAllString(s, "")
+	s = strings.ReplaceAll(s, " ", "-")
+	return s
+}
+
+func extractTOC(md string) []blog.TOCItem {
+	var toc []blog.TOCItem
+	inCode := false
+	for _, line := range strings.Split(md, "\n") {
+		trimmed := strings.TrimSpace(line)
+		if strings.HasPrefix(trimmed, "```") {
+			inCode = !inCode
+			continue
+		}
+		if inCode {
+			continue
+		}
+		if strings.HasPrefix(trimmed, "## ") {
+			title := strings.TrimSpace(strings.TrimPrefix(trimmed, "## "))
+			if title != "" {
+				toc = append(toc, blog.TOCItem{
+					ID:    goldmarkAutoID(title),
+					Title: title,
+				})
+			}
+		}
+	}
+	return toc
 }
 
 func truncate(s string, max int) string {

@@ -1,0 +1,18 @@
+Package {
+    name: "cluster"
+    version: "0.1.0"
+    ffi: Ffi {
+        symbols: [
+            "iso_x",
+            "iso_y",
+            "bezier_quad",
+            "spring_step",
+            "sample_rps",
+            "sample_latency",
+            "sample_cpu",
+            "slo_score",
+            "burn_rate",
+            "ring_quorum_ok"
+        ]
+    }
+}

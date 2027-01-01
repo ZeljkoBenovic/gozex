@@ -5,18 +5,17 @@ import "time"
 templ Footer(b Blog) {
 <footer class="footer">
     <span>© { time.Now().Format("2006") } { b.Name } · all pods reserved</span>
-    <div class="footer-right">
-        <a href={ templ.SafeURL(b.GitHubURL) } class="footer-link" target="_blank" rel="noopener noreferrer">github</a>
+    <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+        <a href={ templ.SafeURL(b.GitHubURL) } target="_blank" rel="noopener noreferrer">github</a>
         <span style="color:var(--text-dim)">·</span>
-        <a href={ templ.SafeURL(b.LinkedInURL) } class="footer-link" target="_blank" rel="noopener noreferrer">linkedin</a>
+        <a href={ templ.SafeURL(b.LinkedInURL) } target="_blank" rel="noopener noreferrer">linkedin</a>
         <span style="color:var(--text-dim)">·</span>
-        <div class="footer-healthy">
-            <span class="pulse-wrap">
-                <span class="pulse-ring"></span>
-                <span class="pulse-dot"></span>
-            </span>
+        <a href="/404.html">404 demo</a>
+        <span style="color:var(--text-dim)">·</span>
+        <span style="display:inline-flex;align-items:center;gap:6px;color:var(--green)">
+            <span class="pulse"></span>
             <span>healthy</span>
-        </div>
+        </span>
     </div>
 </footer>
 }

@@ -42,120 +42,133 @@ func Body(b Blog) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "<div class=\"container page-enter\"><!-- HERO --><div class=\"hero-grid\"><!-- Left: text column --><div><div class=\"hero-chips\"><span class=\"chip chip-accent\">● engineer.yaml</span> <span class=\"chip chip-green\">ready 1/1</span></div><h1 class=\"hero-h1 glitch\">Staff platform<br>engineer, shipping<br><span style=\"color:var(--accent)\">k8s</span> at scale.</h1><p class=\"hero-bio\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "<main class=\"shell page-enter\"><!-- HERO CONTROL PLANE --><div class=\"ox-frame\"><div class=\"top-ribbon\"><span><span class=\"pulse\" style=\"margin-right:6px;\"></span>SYS // CONSENSYS · MULTI-AZ EKS + GLTM</span> <span>REV // <strong style=\"color:var(--text)\" id=\"rev-tag\">v2.3.1</strong> · ARGOCD <strong id=\"sync-badge\" style=\"color:var(--green)\">SYNCED</strong></span> <span>ENGINE // <strong style=\"color:var(--cyan)\">WASM32</strong> · <span id=\"wasm-size-ribbon\">18.4 KB</span> · 0 GC</span></div><div class=\"hero-grid\"><div class=\"hero-left\"><div><div style=\"display:flex;gap:7px;flex-wrap:wrap;\"><span class=\"chip chip-cyan\">● Platform Engineer @ Consensys</span> <span class=\"chip chip-green\">SLO 100%</span> <span class=\"chip chip-amber\">Staff · Staging</span></div><h1 class=\"hero-h1\">Shipping <span style=\"color:var(--cyan)\">k8s</span> &amp;<br>resilient infra<br>at scale.</h1><p class=\"hero-bio\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		var templ_7745c5c3_Var2 string
 		templ_7745c5c3_Var2, templ_7745c5c3_Err = templ.JoinStringErrs(b.Bio)
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `templ/blog/body.templ`, Line: 27, Col: 39}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `templ/blog/body.templ`, Line: 34, Col: 47}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var2))
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 3, "</p><div class=\"hero-buttons\"><a href=\"")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 3, "</p><div style=\"display:flex;gap:8px;flex-wrap:wrap;\"><a href=\"")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		var templ_7745c5c3_Var3 templ.SafeURL
 		templ_7745c5c3_Var3, templ_7745c5c3_Err = templ.JoinURLErrs(templ.SafeURL(b.GitHubURL))
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `templ/blog/body.templ`, Line: 29, Col: 52}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `templ/blog/body.templ`, Line: 36, Col: 60}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var3))
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 4, "\" class=\"btn btn-accent\" target=\"_blank\" rel=\"noopener noreferrer\">github ↗</a> <a href=\"")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 4, "\" class=\"btn btn-cyan\" target=\"_blank\" rel=\"noopener noreferrer\">github ↗</a> <a href=\"")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		var templ_7745c5c3_Var4 templ.SafeURL
 		templ_7745c5c3_Var4, templ_7745c5c3_Err = templ.JoinURLErrs(templ.SafeURL(b.LinkedInURL))
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `templ/blog/body.templ`, Line: 30, Col: 54}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `templ/blog/body.templ`, Line: 37, Col: 62}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var4))
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 5, "\" class=\"btn btn-ghost\" target=\"_blank\" rel=\"noopener noreferrer\">linkedin</a> <a href=\"/about\" class=\"btn btn-ghost\">describe spec</a></div><div class=\"hero-uptime\"><span class=\"pulse-wrap\"><span class=\"pulse-ring\"></span> <span class=\"pulse-dot\"></span></span> <span>uptime <span id=\"uptime-tick\">0d 00h 00m 00s</span></span></div></div><!-- Right: YAML manifest card --><div class=\"yaml-card\"><div class=\"yaml-card-header\"><span>engineer.yaml</span> <span class=\"yaml-card-header-right\">kubectl apply ⏎</span></div><div class=\"yaml-body\"><div class=\"yaml-gutter\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 5, "\" class=\"btn\" target=\"_blank\" rel=\"noopener noreferrer\">linkedin</a> <a href=\"/about\" class=\"btn\">describe spec</a></div></div><div style=\"border-top:1px solid var(--line);padding-top:14px;font-family:var(--font-mono);font-size:11px;color:var(--text-dim);display:flex;align-items:center;gap:8px;\"><span class=\"pulse\"></span> <span>uptime <span id=\"uptime-tick\" style=\"color:var(--text-muted)\">0d 00h 00m 00s</span> · ns: <span style=\"color:var(--cyan)\">consensys</span></span></div></div><div class=\"hero-right\"><div class=\"vp-header\"><div class=\"vp-tabs\"><button class=\"vptab active\" data-mode=\"iso\" type=\"button\">iso-cluster.wasm</button> <button class=\"vptab\" data-mode=\"ascii\" type=\"button\">ascii-live.wasm</button> <button class=\"vptab\" data-mode=\"yaml\" type=\"button\">engineer.yaml</button></div><span style=\"color:var(--text-dim)\">drag to pan · click blocks to trace · <strong style=\"color:var(--cyan)\">⌘K</strong></span></div><div class=\"vp-stage\"><canvas id=\"canvas-v2\"></canvas><pre id=\"ascii-v2\"></pre><div id=\"yaml-v2\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		for i := range 17 {
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 6, "<div>")
-			if templ_7745c5c3_Err != nil {
-				return templ_7745c5c3_Err
-			}
-			var templ_7745c5c3_Var5 string
-			templ_7745c5c3_Var5, templ_7745c5c3_Err = templ.JoinStringErrs(strconv.Itoa(i + 1))
-			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `templ/blog/body.templ`, Line: 51, Col: 50}
-			}
-			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var5))
-			if templ_7745c5c3_Err != nil {
-				return templ_7745c5c3_Err
-			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 7, "</div>")
-			if templ_7745c5c3_Err != nil {
-				return templ_7745c5c3_Err
-			}
-		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 8, "</div><div class=\"yaml-code\">")
+		templ_7745c5c3_Err = templ.Raw(`<span style="color:var(--text-dim)"># zeljko.benovic.v2.yaml — synced via ArgoCD</span>
+<span style="color:#8cb4ff">apiVersion</span>: platform.zex.io/v2
+<span style="color:#8cb4ff">kind</span>: <span style="color:var(--cyan)">Engineer</span>
+<span style="color:#8cb4ff">metadata</span>:
+  <span style="color:#8cb4ff">name</span>: <span style="color:var(--green)">"Željko Benović"</span>
+  <span style="color:#8cb4ff">namespace</span>: consensys
+  <span style="color:#8cb4ff">annotations</span>:
+    <span style="color:#8cb4ff">argocd.argoproj.io/sync-wave</span>: <span style="color:var(--amber)">"0"</span>
+    <span style="color:#8cb4ff">promotion.zex.io/staff-target</span>: <span style="color:var(--amber)">"staging"</span>
+<span style="color:#8cb4ff">spec</span>:
+  <span style="color:#8cb4ff">replicas</span>: <span style="color:var(--amber)">1</span>  <span style="color:var(--text-dim)"># irreplaceable</span>
+  <span style="color:#8cb4ff">nodePools</span>: [<span style="color:var(--cyan)">eks-multi-az</span>, <span style="color:var(--cyan)">karpenter-spot</span>, <span style="color:var(--cyan)">gltm-mimir</span>]
+  <span style="color:#8cb4ff">languages</span>: [<span style="color:var(--green)">go</span>, <span style="color:var(--green)">python</span>, <span style="color:var(--green)">bash</span>]
+  <span style="color:#8cb4ff">status</span>: <span style="color:var(--green)">Healthy / Synced</span>`).Render(ctx, templ_7745c5c3_Buffer)
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templ.Raw(`<span class="yc"># zeljko.benovic.v1.yaml</span>
-<span class="yk">apiVersion</span>: <span class="yv">platform.zex.io/v1</span>
-<span class="yk">kind</span>: <span class="ya">Engineer</span>
-<span class="yk">metadata</span>:
-  <span class="yk">name</span>: <span class="ys">"Željko Benović"</span>
-  <span class="yk">namespace</span>: <span class="yv">consensys-linea</span>
-  <span class="yk">labels</span>:
-    <span class="yk">role</span>: <span class="yv">staff-platform-engineer</span>
-    <span class="yk">tier</span>: <span class="yv">production</span>
-<span class="yk">spec</span>:
-  <span class="yk">replicas</span>: <span class="yn">1</span>  <span class="yc"># irreplaceable</span>
-  <span class="yk">expertise</span>:
-    <span class="yd">-</span> <span class="yv">kubernetes</span>
-    <span class="yd">-</span> <span class="yv">devsecops</span>
-    <span class="yd">-</span> <span class="yv">gitops</span>
-    <span class="yd">-</span> <span class="yv">site-reliability</span>
-  <span class="yk">status</span>: <span class="yg">Running</span>`).Render(ctx, templ_7745c5c3_Buffer)
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 6, "</div><div class=\"vp-hud-top\" id=\"v2-hud-top\"><div class=\"hud-pill pkt-legend\"><span><span class=\"pkt-dot\" style=\"background:#00d9ff\"></span>mTLS</span> <span><span class=\"pkt-dot\" style=\"background:#ff9f1c\"></span>remote_write</span> <span><span class=\"pkt-dot\" style=\"background:#a78bfa\"></span>logs/otlp</span> <span style=\"color:var(--text-dim)\">·</span> <span id=\"v2-pps\" style=\"color:var(--text)\">240 pkt/s</span></div><div class=\"hud-pill\">WASM TICK: <span id=\"v2-tick\" style=\"color:var(--green)\">118 µs</span> · 60 FPS</div></div><div class=\"vp-hud-bot\" id=\"v2-hud-bot\"><div class=\"reconcile-stream\" id=\"v2-log\"><span style=\"color:var(--green)\">[argocd]</span> desired == live (v2.3.1) · remote_write streaming to Multi-AZ GLTM</div><div class=\"pan-controls\"><button class=\"pan-btn cam-btn active\" data-cam=\"all\" type=\"button\">All</button> <button class=\"pan-btn cam-btn\" data-cam=\"eks\" type=\"button\">EKS</button> <button class=\"pan-btn cam-btn\" data-cam=\"gltm\" type=\"button\">GLTM</button> <button class=\"pan-btn\" id=\"btn-zoom-in\" type=\"button\">+</button> <button class=\"pan-btn\" id=\"btn-zoom-out\" type=\"button\">−</button></div></div></div><div class=\"vp-actions\"><button class=\"btn btn-cyan\" id=\"act-push\" type=\"button\">↑ git push</button> <button class=\"btn btn-amber\" id=\"act-drift\" type=\"button\">⚠ Drift</button> <button class=\"btn btn-crimson\" id=\"act-chaos\" type=\"button\">⚡ Kill Pod</button> <button class=\"btn btn-crimson\" id=\"act-az-fail\" type=\"button\">🔥 AZ-1A Fail</button> <button class=\"btn btn-green\" id=\"act-spike\" type=\"button\">▲ tpser</button> <button class=\"btn\" id=\"act-inc-toggle\" type=\"button\">🚨 Incident</button> <button class=\"btn vp-actions-reset\" id=\"act-reset\" type=\"button\">↺ Reset</button></div></div></div><div class=\"telemetry-bar\"><div class=\"tel-cell\"><div class=\"tel-k\">Selected Workload</div><div class=\"tel-v\" id=\"tel-name\" style=\"color:var(--cyan)\">all workloads (overview)</div></div><div class=\"tel-cell\"><div class=\"tel-k\">Layer / Zone</div><div class=\"tel-v\" id=\"tel-zone\">Consensys EKS + GLTM</div></div><div class=\"tel-cell\"><div class=\"tel-k\">Reconcile State</div><div class=\"tel-v\" id=\"tel-state\" style=\"color:var(--green)\">18/18 Ready</div></div><div class=\"tel-cell\"><div class=\"tel-k\">Details</div><div class=\"tel-v\" id=\"tel-desc\" style=\"color:var(--text-muted);font-size:11px;\">Click any block to highlight live connections &amp; packets</div></div></div></div><!-- STAT STRIP --><div class=\"stat-strip\"><div class=\"stat-item\"><div class=\"stat-label\">Karpenter Bin-Packing</div><div class=\"stat-val\" style=\"color:var(--cyan)\">-60%</div><div class=\"stat-sub\">EKS compute spend via Spot topologies</div></div><div class=\"stat-item\"><div class=\"stat-label\">Production SLO</div><div class=\"stat-val\" style=\"color:var(--green)\">100%</div><div class=\"stat-sub\">Public RPC &amp; P2P uptime at Consensys</div></div><div class=\"stat-item\"><div class=\"stat-label\">Open-Source Go Tools</div><div class=\"stat-val\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 9, "</div></div></div></div><!-- NODEPOOLS (SKILLS) --><div class=\"home-section\"><div class=\"section-label\"># kubectl get nodepools</div><div class=\"nodepools-grid\">")
+		var templ_7745c5c3_Var5 string
+		templ_7745c5c3_Var5, templ_7745c5c3_Err = templ.JoinStringErrs(strconv.Itoa(len(b.Projects)))
+		if templ_7745c5c3_Err != nil {
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `templ/blog/body.templ`, Line: 124, Col: 134}
+		}
+		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var5))
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 7, " repos</div><div class=\"stat-sub\">gombak, tsbc, kmon, tpser, govein…</div></div><div class=\"stat-item\"><div class=\"stat-label\">Interactive Runtime</div><div class=\"stat-val\" id=\"wasm-size-stat\" style=\"color:var(--cyan)\">18 KB</div><div class=\"stat-sub\">Zero-GC WebAssembly simulation kernel</div></div></div><!-- INCIDENT COMMANDER PANEL --><div class=\"inc-deck ox-frame\" id=\"inc-deck\"><div class=\"inc-topbar\"><div style=\"display:flex;align-items:center;gap:10px;flex-wrap:wrap;\"><span id=\"inc-dot\" class=\"pulse\"></span> <span style=\"color:var(--text);font-weight:600;\">INCIDENT RESPONSE // ON-CALL &amp; RCA</span> <span class=\"chip chip-green\" id=\"inc-status-chip\">ALL SYSTEMS OPERATIONAL</span></div><div style=\"display:flex;gap:8px;align-items:center;\"><span style=\"color:var(--text-dim)\">IC: <strong style=\"color:var(--text)\">")
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		var templ_7745c5c3_Var6 string
+		templ_7745c5c3_Var6, templ_7745c5c3_Err = templ.JoinStringErrs(b.Name)
+		if templ_7745c5c3_Err != nil {
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `templ/blog/body.templ`, Line: 137, Col: 98}
+		}
+		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var6))
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 8, "</strong></span> <button class=\"btn btn-crimson\" id=\"btn-open-declare\" type=\"button\" style=\"padding:4px 10px;font-size:10px;\">+ Declare Incident</button></div></div><div class=\"inc-declare-form\" id=\"inc-declare-form\"><select class=\"inc-select\" id=\"inc-sev\"><option value=\"SEV-1\">SEV-1 · Critical</option><option value=\"SEV-2\">SEV-2 · Major</option></select> <select class=\"inc-select\" id=\"inc-preset\"><option value=\"AZ-1A EKS network partition — RPC p99 elevated\">Preset: AZ-1A Network Partition</option> <option value=\"Consensus P2P peer sync stall on sequencer pods\">Preset: P2P Sync Stall</option> <option value=\"ArgoCD sync lock during Helm chart promotion\">Preset: ArgoCD Sync Lock</option> <option value=\"Karpenter Spot interruption storm in eu-west-1b\">Preset: Spot Interruption Storm</option></select> <input class=\"inc-input\" id=\"inc-custom\" placeholder=\"Or type a custom incident summary...\"> <button class=\"btn btn-crimson\" id=\"btn-submit-inc\" type=\"button\">🚨 Page On-Call</button> <button class=\"btn\" id=\"btn-cancel-inc\" type=\"button\">Cancel</button></div><div class=\"inc-body\"><div class=\"inc-active-pane\" id=\"inc-active-pane\"></div><div class=\"inc-history-pane\"><div style=\"font-family:var(--font-mono);font-size:10px;color:var(--text-dim);text-transform:uppercase;letter-spacing:0.8px;margin-bottom:6px;\">Recent Post-Mortems &amp; Game Days</div><div id=\"inc-history-list\"></div></div></div></div><!-- GRAFANA / PROMETHEUS / LOKI OBSERVABILITY DECK --><div class=\"obs-deck ox-frame\"><div class=\"obs-topbar\"><div style=\"display:flex;align-items:center;gap:10px;\"><span style=\"color:var(--amber)\">◈</span> <span style=\"color:var(--text);font-weight:600;\">OBSERVABILITY // PROMETHEUS · GRAFANA · LOKI</span> <span class=\"obs-alert-badge\" id=\"prom-alert-badge\">ALERTS: 0 FIRING</span></div><div class=\"obs-controls\"><button class=\"pill active\" data-metric=\"rps\" type=\"button\">RPC Throughput</button> <button class=\"pill\" data-metric=\"latency\" type=\"button\">mTLS p99</button> <button class=\"pill\" data-metric=\"cpu\" type=\"button\">Spot CPU</button> <span style=\"color:var(--line-mid)\">|</span> <button class=\"pill obs-win active\" data-win=\"5m\" type=\"button\">5m</button> <button class=\"pill obs-win\" data-win=\"15m\" type=\"button\">15m</button> <button class=\"pill obs-win\" data-win=\"1h\" type=\"button\">1h</button></div></div><div class=\"obs-grid\"><div class=\"obs-panel\"><div class=\"obs-panel-head\"><span style=\"color:var(--text)\" id=\"prom-panel-title\">Consensys RPC &amp; P2P Throughput (req/s)</span> <span style=\"color:var(--text-dim)\">hover chart to inspect · sim actions annotate live</span></div><div class=\"promql-bar\"><span class=\"promql-tag\">PromQL</span><span id=\"promql-expr\">sum(rate(consensys_rpc_requests_total&#123;cluster=\"eks-prod\"&#125;[1m]))</span></div><div class=\"prom-canvas-wrap\"><canvas id=\"canvas-prom\"></canvas><div class=\"prom-tooltip\" id=\"prom-tooltip\"></div></div></div><div class=\"obs-panel\"><div class=\"obs-panel-head\"><span style=\"color:var(--text)\">SLO &amp; Cluster Health</span><span style=\"color:var(--green)\" id=\"obs-pods-ready\">18/18 Pods Ready</span></div><div class=\"gauge-row\"><div class=\"gauge-card\"><svg class=\"gauge-svg\" viewBox=\"0 0 100 62\"><path d=\"M 10 54 A 40 40 0 0 1 90 54\" fill=\"none\" stroke=\"rgba(255,255,255,0.08)\" stroke-width=\"8\" stroke-linecap=\"round\"></path><path id=\"gauge-slo-arc\" d=\"M 10 54 A 40 40 0 0 1 90 54\" fill=\"none\" stroke=\"#3ddc84\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-dasharray=\"126\" stroke-dashoffset=\"2\"></path></svg><div class=\"gauge-val\" id=\"gauge-slo-val\" style=\"color:var(--green)\">99.99%</div><div class=\"gauge-lbl\">30d Availability SLO</div></div><div class=\"gauge-card\"><svg class=\"gauge-svg\" viewBox=\"0 0 100 62\"><path d=\"M 10 54 A 40 40 0 0 1 90 54\" fill=\"none\" stroke=\"rgba(255,255,255,0.08)\" stroke-width=\"8\" stroke-linecap=\"round\"></path><path id=\"gauge-cpu-arc\" d=\"M 10 54 A 40 40 0 0 1 90 54\" fill=\"none\" stroke=\"#00d9ff\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-dasharray=\"126\" stroke-dashoffset=\"78\"></path></svg><div class=\"gauge-val\" id=\"gauge-cpu-val\" style=\"color:var(--cyan)\">38%</div><div class=\"gauge-lbl\">Karpenter Spot CPU</div></div></div><div class=\"mini-bars\"><div class=\"mbar-row\"><div class=\"mbar-top\"><span>Istio mTLS p99 Latency</span><span id=\"bar-lat-val\" style=\"color:var(--cyan)\">2.1 ms</span></div><div class=\"mbar-track\"><div class=\"mbar-fill\" id=\"bar-lat-fill\" style=\"width:18%;background:var(--cyan);\"></div></div></div><div class=\"mbar-row\"><div class=\"mbar-top\"><span>Error Budget Burn Rate</span><span id=\"bar-burn-val\" style=\"color:var(--green)\">0.04x</span></div><div class=\"mbar-track\"><div class=\"mbar-fill\" id=\"bar-burn-fill\" style=\"width:6%;background:var(--green);\"></div></div></div><div class=\"mbar-row\"><div class=\"mbar-top\"><span>WASM Render Budget (16.6ms)</span><span style=\"color:var(--cyan)\">0.11 ms</span></div><div class=\"mbar-track\"><div class=\"mbar-fill\" style=\"width:3%;background:var(--cyan);\"></div></div></div></div></div></div><div class=\"loki-panel\"><div class=\"obs-panel-head\"><div style=\"display:flex;align-items:center;gap:8px;\"><span style=\"color:var(--cyan)\">LOKI</span><span style=\"color:var(--text-dim)\">&#123;namespace=\"consensys\", env=\"prod\"&#125; |= \"\"</span></div><div style=\"display:flex;gap:5px;flex-wrap:wrap;\"><button class=\"pill loki-flt active\" data-flt=\"all\" type=\"button\">all</button> <button class=\"pill loki-flt\" data-flt=\"warn\" type=\"button\">warn/err</button> <button class=\"pill loki-flt\" data-flt=\"argocd\" type=\"button\">argocd</button> <button class=\"pill loki-flt\" data-flt=\"mimir\" type=\"button\">mimir</button> <button class=\"pill loki-flt\" data-flt=\"karpenter\" type=\"button\">karpenter</button> <button class=\"pill loki-flt\" data-flt=\"incident\" type=\"button\">incident</button></div></div><div class=\"loki-stream\" id=\"loki-stream\"></div></div></div><!-- NODEPOOLS (SKILLS) --><div class=\"sec-row\"><span># kubectl get nodepools</span> <span style=\"color:var(--cyan)\">")
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		var templ_7745c5c3_Var7 string
+		templ_7745c5c3_Var7, templ_7745c5c3_Err = templ.JoinStringErrs(strconv.Itoa(len(b.Skills)))
+		if templ_7745c5c3_Err != nil {
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `templ/blog/body.templ`, Line: 229, Col: 69}
+		}
+		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var7))
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 9, " pools healthy</span></div><div class=\"grid-4\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		for _, cat := range b.Skills {
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 10, "<div class=\"nodepool-card\"><div class=\"nodepool-header\"><span class=\"nodepool-name\">pool/<span style=\"text-transform:lowercase\">")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 10, "<div class=\"card\"><div style=\"font-family:var(--font-mono);font-size:11px;color:var(--cyan);margin-bottom:9px;\">pool/")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			var templ_7745c5c3_Var6 string
-			templ_7745c5c3_Var6, templ_7745c5c3_Err = templ.JoinStringErrs(strings.ToLower(cat.Category))
+			var templ_7745c5c3_Var8 string
+			templ_7745c5c3_Var8, templ_7745c5c3_Err = templ.JoinStringErrs(strings.ToLower(cat.Category))
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `templ/blog/body.templ`, Line: 84, Col: 127}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `templ/blog/body.templ`, Line: 235, Col: 56}
 			}
-			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var6))
-			if templ_7745c5c3_Err != nil {
-				return templ_7745c5c3_Err
-			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 11, "</span></span> <span class=\"nodepool-count\">")
+			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var8))
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			var templ_7745c5c3_Var7 string
-			templ_7745c5c3_Var7, templ_7745c5c3_Err = templ.JoinStringErrs(strconv.Itoa(len(cat.Items)))
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 11, " <span style=\"float:right;color:var(--text-dim)\">")
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `templ/blog/body.templ`, Line: 85, Col: 83}
+				return templ_7745c5c3_Err
 			}
-			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var7))
+			var templ_7745c5c3_Var9 string
+			templ_7745c5c3_Var9, templ_7745c5c3_Err = templ.JoinStringErrs(strconv.Itoa(len(cat.Items)))
+			if templ_7745c5c3_Err != nil {
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `templ/blog/body.templ`, Line: 236, Col: 98}
+			}
+			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var9))
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -163,16 +176,16 @@ func Body(b Blog) templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			var templ_7745c5c3_Var8 string
-			templ_7745c5c3_Var8, templ_7745c5c3_Err = templ.JoinStringErrs(strconv.Itoa(len(cat.Items)))
+			var templ_7745c5c3_Var10 string
+			templ_7745c5c3_Var10, templ_7745c5c3_Err = templ.JoinStringErrs(strconv.Itoa(len(cat.Items)))
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `templ/blog/body.templ`, Line: 85, Col: 116}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `templ/blog/body.templ`, Line: 236, Col: 131}
 			}
-			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var8))
+			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var10))
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 13, "</span></div><div class=\"nodepool-chips\">")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 13, "</span></div><div style=\"display:flex;gap:4px;flex-wrap:wrap;\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -181,12 +194,12 @@ func Body(b Blog) templ.Component {
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				var templ_7745c5c3_Var9 string
-				templ_7745c5c3_Var9, templ_7745c5c3_Err = templ.JoinStringErrs(strings.ToLower(item))
+				var templ_7745c5c3_Var11 string
+				templ_7745c5c3_Var11, templ_7745c5c3_Err = templ.JoinStringErrs(strings.ToLower(item))
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `templ/blog/body.templ`, Line: 89, Col: 70}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `templ/blog/body.templ`, Line: 240, Col: 66}
 				}
-				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var9))
+				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var11))
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
@@ -200,194 +213,245 @@ func Body(b Blog) templ.Component {
 				return templ_7745c5c3_Err
 			}
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 17, "</div></div><!-- DEPLOYMENTS (PROJECTS PREVIEW) --><div class=\"home-section\"><div class=\"section-label-row\"><div class=\"section-label\"># kubectl get deployments</div><a href=\"/projects\" class=\"section-pill-link\">all ")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 17, "</div><!-- DEPLOYMENTS (INTERACTIVE GITHUB PROJECTS PREVIEW) --><div class=\"sec-row\"><span># kubectl get deployments -l owner=zex</span> <a href=\"/projects\" class=\"sec-link\">all ")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		var templ_7745c5c3_Var10 string
-		templ_7745c5c3_Var10, templ_7745c5c3_Err = templ.JoinStringErrs(strconv.Itoa(len(b.Projects)))
+		var templ_7745c5c3_Var12 string
+		templ_7745c5c3_Var12, templ_7745c5c3_Err = templ.JoinStringErrs(strconv.Itoa(len(b.Projects)))
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `templ/blog/body.templ`, Line: 101, Col: 93}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `templ/blog/body.templ`, Line: 250, Col: 80}
 		}
-		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var10))
+		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var12))
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 18, " →</a></div><div class=\"deployments-grid\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 18, " workloads →</a></div><div class=\"grid-2\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		for i, p := range b.Projects {
 			if i < 4 {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 19, "<a href=\"")
-				if templ_7745c5c3_Err != nil {
-					return templ_7745c5c3_Err
-				}
-				var templ_7745c5c3_Var11 templ.SafeURL
-				templ_7745c5c3_Var11, templ_7745c5c3_Err = templ.JoinURLErrs(templ.SafeURL(p.ProjectURL))
-				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `templ/blog/body.templ`, Line: 106, Col: 57}
-				}
-				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var11))
-				if templ_7745c5c3_Err != nil {
-					return templ_7745c5c3_Err
-				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 20, "\" class=\"project-card\" target=\"_blank\" rel=\"noopener noreferrer\"><div class=\"project-card-top\"><span><span class=\"project-kind\">")
-				if templ_7745c5c3_Err != nil {
-					return templ_7745c5c3_Err
-				}
-				var templ_7745c5c3_Var12 string
-				templ_7745c5c3_Var12, templ_7745c5c3_Err = templ.JoinStringErrs(p.Kind)
-				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `templ/blog/body.templ`, Line: 108, Col: 69}
-				}
-				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var12))
-				if templ_7745c5c3_Err != nil {
-					return templ_7745c5c3_Err
-				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 21, "/</span><span class=\"project-name\">")
-				if templ_7745c5c3_Err != nil {
-					return templ_7745c5c3_Err
-				}
-				var templ_7745c5c3_Var13 string
-				templ_7745c5c3_Var13, templ_7745c5c3_Err = templ.JoinStringErrs(p.Name)
-				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `templ/blog/body.templ`, Line: 108, Col: 114}
-				}
-				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var13))
-				if templ_7745c5c3_Err != nil {
-					return templ_7745c5c3_Err
-				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 22, "</span></span> ")
-				if templ_7745c5c3_Err != nil {
-					return templ_7745c5c3_Err
-				}
-				if p.Stars > 0 {
-					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 23, "<span class=\"project-stars\">★ ")
-					if templ_7745c5c3_Err != nil {
-						return templ_7745c5c3_Err
-					}
-					var templ_7745c5c3_Var14 string
-					templ_7745c5c3_Var14, templ_7745c5c3_Err = templ.JoinStringErrs(strconv.Itoa(p.Stars))
-					if templ_7745c5c3_Err != nil {
-						return templ.Error{Err: templ_7745c5c3_Err, FileName: `templ/blog/body.templ`, Line: 110, Col: 87}
-					}
-					_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var14))
-					if templ_7745c5c3_Err != nil {
-						return templ_7745c5c3_Err
-					}
-					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 24, "</span>")
-					if templ_7745c5c3_Err != nil {
-						return templ_7745c5c3_Err
-					}
-				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 25, "</div><p class=\"project-desc\">")
-				if templ_7745c5c3_Err != nil {
-					return templ_7745c5c3_Err
-				}
-				var templ_7745c5c3_Var15 string
-				templ_7745c5c3_Var15, templ_7745c5c3_Err = templ.JoinStringErrs(p.Description)
-				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `templ/blog/body.templ`, Line: 113, Col: 63}
-				}
-				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var15))
-				if templ_7745c5c3_Err != nil {
-					return templ_7745c5c3_Err
-				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 26, "</p><div class=\"project-tags\">")
-				if templ_7745c5c3_Err != nil {
-					return templ_7745c5c3_Err
-				}
-				for _, tag := range p.Tags {
-					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 27, "<span class=\"chip\">")
-					if templ_7745c5c3_Err != nil {
-						return templ_7745c5c3_Err
-					}
-					var templ_7745c5c3_Var16 string
-					templ_7745c5c3_Var16, templ_7745c5c3_Err = templ.JoinStringErrs(strings.ToLower(tag))
-					if templ_7745c5c3_Err != nil {
-						return templ.Error{Err: templ_7745c5c3_Err, FileName: `templ/blog/body.templ`, Line: 116, Col: 73}
-					}
-					_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var16))
-					if templ_7745c5c3_Err != nil {
-						return templ_7745c5c3_Err
-					}
-					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 28, "</span>")
-					if templ_7745c5c3_Err != nil {
-						return templ_7745c5c3_Err
-					}
-				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 29, "</div></a>")
+				templ_7745c5c3_Err = ProjectCard(p).Render(ctx, templ_7745c5c3_Buffer)
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			}
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 30, "</div></div><!-- LOG TAIL (RECENT POSTS) --><div class=\"home-section\"><div class=\"section-label-row\"><div class=\"section-label\"># kubectl logs --tail=3 blog</div><a href=\"/blog\" class=\"section-pill-link\">all posts →</a></div><div class=\"log-rows\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 19, "</div><!-- LOG TAIL (RECENT BLOG POSTS) --><div class=\"sec-row\"><span># kubectl logs --tail=3 blog</span> <a href=\"/blog\" class=\"sec-link\">all ")
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		var templ_7745c5c3_Var13 string
+		templ_7745c5c3_Var13, templ_7745c5c3_Err = templ.JoinStringErrs(strconv.Itoa(len(b.Posts)))
+		if templ_7745c5c3_Err != nil {
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `templ/blog/body.templ`, Line: 263, Col: 73}
+		}
+		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var13))
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 20, " posts →</a></div><div class=\"blog-table\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		for i, p := range b.Posts {
 			if i < 3 {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 31, "<a href=\"")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 21, "<a href=\"")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				var templ_7745c5c3_Var17 templ.SafeURL
-				templ_7745c5c3_Var17, templ_7745c5c3_Err = templ.JoinURLErrs(templ.SafeURL(p.URL))
+				var templ_7745c5c3_Var14 templ.SafeURL
+				templ_7745c5c3_Var14, templ_7745c5c3_Err = templ.JoinURLErrs(templ.SafeURL(p.URL))
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `templ/blog/body.templ`, Line: 134, Col: 50}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `templ/blog/body.templ`, Line: 268, Col: 46}
 				}
-				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var17))
+				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var14))
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 32, "\" class=\"log-row\"><span class=\"log-date\">")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 22, "\" class=\"blog-tr\"><div style=\"font-family:var(--font-mono);font-size:11px;color:var(--cyan)\">")
+				if templ_7745c5c3_Err != nil {
+					return templ_7745c5c3_Err
+				}
+				var templ_7745c5c3_Var15 string
+				templ_7745c5c3_Var15, templ_7745c5c3_Err = templ.JoinStringErrs(p.Date.Format("2006-01-02"))
+				if templ_7745c5c3_Err != nil {
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `templ/blog/body.templ`, Line: 269, Col: 124}
+				}
+				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var15))
+				if templ_7745c5c3_Err != nil {
+					return templ_7745c5c3_Err
+				}
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 23, "</div><div><div class=\"btr-title\">")
+				if templ_7745c5c3_Err != nil {
+					return templ_7745c5c3_Err
+				}
+				var templ_7745c5c3_Var16 string
+				templ_7745c5c3_Var16, templ_7745c5c3_Err = templ.JoinStringErrs(p.Title)
+				if templ_7745c5c3_Err != nil {
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `templ/blog/body.templ`, Line: 271, Col: 56}
+				}
+				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var16))
+				if templ_7745c5c3_Err != nil {
+					return templ_7745c5c3_Err
+				}
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 24, "</div>")
+				if templ_7745c5c3_Err != nil {
+					return templ_7745c5c3_Err
+				}
+				if p.Summary != "" {
+					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 25, "<div class=\"btr-sub\">")
+					if templ_7745c5c3_Err != nil {
+						return templ_7745c5c3_Err
+					}
+					var templ_7745c5c3_Var17 string
+					templ_7745c5c3_Var17, templ_7745c5c3_Err = templ.JoinStringErrs(p.Summary)
+					if templ_7745c5c3_Err != nil {
+						return templ.Error{Err: templ_7745c5c3_Err, FileName: `templ/blog/body.templ`, Line: 273, Col: 60}
+					}
+					_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var17))
+					if templ_7745c5c3_Err != nil {
+						return templ_7745c5c3_Err
+					}
+					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 26, "</div>")
+					if templ_7745c5c3_Err != nil {
+						return templ_7745c5c3_Err
+					}
+				}
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 27, "</div><div><span class=\"chip\">")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 				var templ_7745c5c3_Var18 string
-				templ_7745c5c3_Var18, templ_7745c5c3_Err = templ.JoinStringErrs(p.Date.Format("2006-01-02"))
+				templ_7745c5c3_Var18, templ_7745c5c3_Err = templ.JoinStringErrs(p.Tag)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `templ/blog/body.templ`, Line: 135, Col: 76}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `templ/blog/body.templ`, Line: 276, Col: 51}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var18))
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 33, "</span> <span class=\"log-title\">")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 28, "</span></div><div style=\"font-family:var(--font-mono);font-size:11px;color:var(--text-dim)\">")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 				var templ_7745c5c3_Var19 string
-				templ_7745c5c3_Var19, templ_7745c5c3_Err = templ.JoinStringErrs(p.Title)
+				templ_7745c5c3_Var19, templ_7745c5c3_Err = templ.JoinStringErrs(p.ReadTime)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `templ/blog/body.templ`, Line: 136, Col: 57}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `templ/blog/body.templ`, Line: 277, Col: 111}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var19))
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 34, "</span> <span class=\"chip\">")
-				if templ_7745c5c3_Err != nil {
-					return templ_7745c5c3_Err
-				}
-				var templ_7745c5c3_Var20 string
-				templ_7745c5c3_Var20, templ_7745c5c3_Err = templ.JoinStringErrs(p.Tag)
-				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `templ/blog/body.templ`, Line: 137, Col: 50}
-				}
-				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var20))
-				if templ_7745c5c3_Err != nil {
-					return templ_7745c5c3_Err
-				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 35, "</span> <span class=\"log-arrow\">→</span></a>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 29, "</div><div style=\"text-align:right;font-family:var(--font-mono);font-size:11px;color:var(--cyan)\">read →</div></a>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			}
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 36, "</div></div>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 30, "</div><!-- CAREER GIT-LOG PREVIEW --><div class=\"sec-row\"><span># git log --graph --decorate career/</span> <a href=\"/about\" class=\"sec-link\">describe full career →</a></div><div class=\"gitlog\">")
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		for i, j := range b.JobRoles {
+			if j.Env == "staging" {
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 31, "<div class=\"gitlog-row staging-row\"><span style=\"color:var(--amber)\">* next-pr</span> <span><span class=\"env-badge env-staging\"><span class=\"pulse-amber\"></span>staging</span></span> <span style=\"color:var(--text)\"><strong>")
+				if templ_7745c5c3_Err != nil {
+					return templ_7745c5c3_Err
+				}
+				var templ_7745c5c3_Var20 string
+				templ_7745c5c3_Var20, templ_7745c5c3_Err = templ.JoinStringErrs(j.Title)
+				if templ_7745c5c3_Err != nil {
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `templ/blog/body.templ`, Line: 295, Col: 69}
+				}
+				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var20))
+				if templ_7745c5c3_Err != nil {
+					return templ_7745c5c3_Err
+				}
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 32, "</strong> <span style=\"color:var(--amber)\">— deployed to staging · awaiting prod promotion ✓</span></span> <span style=\"color:var(--amber);font-size:11px;\">canary · soon™</span></div>")
+				if templ_7745c5c3_Err != nil {
+					return templ_7745c5c3_Err
+				}
+			} else if j.Env == "prod" {
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 33, "<div class=\"gitlog-row prod-row\"><span style=\"color:var(--green)\">* a9f4c12</span> <span><span class=\"env-badge env-prod\"><span class=\"pulse\"></span>prod · HEAD</span></span> <span style=\"color:var(--text)\"><strong>")
+				if templ_7745c5c3_Err != nil {
+					return templ_7745c5c3_Err
+				}
+				var templ_7745c5c3_Var21 string
+				templ_7745c5c3_Var21, templ_7745c5c3_Err = templ.JoinStringErrs(j.Title)
+				if templ_7745c5c3_Err != nil {
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `templ/blog/body.templ`, Line: 302, Col: 69}
+				}
+				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var21))
+				if templ_7745c5c3_Err != nil {
+					return templ_7745c5c3_Err
+				}
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 34, "</strong> <span style=\"color:var(--text-dim)\">(Multi-AZ EKS, ArgoCD GitOps, Karpenter -60%, HSM)</span></span> <span style=\"color:var(--green);font-size:11px;\">")
+				if templ_7745c5c3_Err != nil {
+					return templ_7745c5c3_Err
+				}
+				var templ_7745c5c3_Var22 string
+				templ_7745c5c3_Var22, templ_7745c5c3_Err = templ.JoinStringErrs(j.Date)
+				if templ_7745c5c3_Err != nil {
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `templ/blog/body.templ`, Line: 303, Col: 77}
+				}
+				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var22))
+				if templ_7745c5c3_Err != nil {
+					return templ_7745c5c3_Err
+				}
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 35, "</span></div>")
+				if templ_7745c5c3_Err != nil {
+					return templ_7745c5c3_Err
+				}
+			} else if i < 5 {
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 36, "<div class=\"gitlog-row\"><span style=\"color:var(--cyan)\">* v")
+				if templ_7745c5c3_Err != nil {
+					return templ_7745c5c3_Err
+				}
+				var templ_7745c5c3_Var23 string
+				templ_7745c5c3_Var23, templ_7745c5c3_Err = templ.JoinStringErrs(strconv.Itoa(len(b.JobRoles) - i))
+				if templ_7745c5c3_Err != nil {
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `templ/blog/body.templ`, Line: 307, Col: 90}
+				}
+				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var23))
+				if templ_7745c5c3_Err != nil {
+					return templ_7745c5c3_Err
+				}
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 37, ".0</span> <span><span class=\"env-badge env-arch\">archived</span></span> <span style=\"color:var(--text)\">")
+				if templ_7745c5c3_Err != nil {
+					return templ_7745c5c3_Err
+				}
+				var templ_7745c5c3_Var24 string
+				templ_7745c5c3_Var24, templ_7745c5c3_Err = templ.JoinStringErrs(j.Title)
+				if templ_7745c5c3_Err != nil {
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `templ/blog/body.templ`, Line: 309, Col: 61}
+				}
+				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var24))
+				if templ_7745c5c3_Err != nil {
+					return templ_7745c5c3_Err
+				}
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 38, "</span> <span style=\"color:var(--text-dim);font-size:11px;\">")
+				if templ_7745c5c3_Err != nil {
+					return templ_7745c5c3_Err
+				}
+				var templ_7745c5c3_Var25 string
+				templ_7745c5c3_Var25, templ_7745c5c3_Err = templ.JoinStringErrs(j.Date)
+				if templ_7745c5c3_Err != nil {
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `templ/blog/body.templ`, Line: 310, Col: 80}
+				}
+				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var25))
+				if templ_7745c5c3_Err != nil {
+					return templ_7745c5c3_Err
+				}
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 39, "</span></div>")
+				if templ_7745c5c3_Err != nil {
+					return templ_7745c5c3_Err
+				}
+			}
+		}
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 40, "</div></main>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -395,7 +459,7 @@ func Body(b Blog) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 37, "</div><script>\n(function() {\n    const start = new Date('2024-04-01T00:00:00Z');\n    function tick() {\n        const diff = Date.now() - start.getTime();\n        const d = Math.floor(diff / 86400000);\n        const h = Math.floor((diff % 86400000) / 3600000);\n        const m = Math.floor((diff % 3600000) / 60000);\n        const s = Math.floor((diff % 60000) / 1000);\n        const el = document.getElementById('uptime-tick');\n        if (el) el.textContent =\n            d + 'd ' +\n            String(h).padStart(2,'0') + 'h ' +\n            String(m).padStart(2,'0') + 'm ' +\n            String(s).padStart(2,'0') + 's';\n    }\n    tick();\n    setInterval(tick, 1000);\n    // suppress unused import warning\n    void(0);\n})();\n</script></body>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 41, "<script>\n(function() {\n    const start = new Date('2024-04-01T00:00:00Z');\n    function tick() {\n        const diff = Date.now() - start.getTime();\n        const d = Math.floor(diff / 86400000);\n        const h = Math.floor((diff % 86400000) / 3600000);\n        const m = Math.floor((diff % 3600000) / 60000);\n        const s = Math.floor((diff % 60000) / 1000);\n        const el = document.getElementById('uptime-tick');\n        if (el) el.textContent = d + 'd ' + String(h).padStart(2,'0') + 'h ' + String(m).padStart(2,'0') + 'm ' + String(s).padStart(2,'0') + 's';\n    }\n    tick();\n    setInterval(tick, 1000);\n})();\n</script></body>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
