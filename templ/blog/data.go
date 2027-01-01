@@ -38,25 +38,34 @@ type SkillCategory struct {
 type GitHubProject struct {
 	Name        string   `yaml:"name"`
 	ProjectURL  string   `yaml:"project_url"`
+	Install     string   `yaml:"install"`
 	Description string   `yaml:"description"`
 	Stars       int      `yaml:"stars"`
 	Tags        []string `yaml:"tags"`
 	Kind        string   `yaml:"kind"`
 }
 
+type TOCItem struct {
+	ID    string
+	Title string
+}
+
 type Post struct {
 	Title    string
+	Summary  string
 	Date     time.Time
 	Slug     string
 	FilePath string
 	URL      string
 	Tag      string
 	ReadTime string
+	TOC      []TOCItem
 }
 
 type JobRole struct {
 	Title       string `yaml:"title"`
 	Date        string `yaml:"date"`
+	Env         string `yaml:"env"`
 	Description string `yaml:"description"`
 }
 

@@ -29,20 +29,20 @@ func Nav(active string, b Blog) templ.Component {
 			templ_7745c5c3_Var1 = templ.NopComponent
 		}
 		ctx = templ.ClearChildren(ctx)
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 1, "<nav class=\"topnav\"><div class=\"topnav-inner\"><a href=\"/\" class=\"nav-brand\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 20 20\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><polygon points=\"10,2 16.25,5.01 17.80,11.78 13.47,17.21 6.53,17.21 2.20,11.78 3.75,5.01\" stroke=\"#00d9ff\" stroke-width=\"1.5\" fill=\"rgba(0,217,255,0.08)\"></polygon> <circle cx=\"10\" cy=\"10\" r=\"2\" fill=\"#00d9ff\" opacity=\"0.6\"></circle></svg><div class=\"nav-brand-text\"><div class=\"brand-wordmark\"><span class=\"brand-zex\">zex</span><span class=\"brand-cluster\">.cluster</span></div><div class=\"brand-subtitle\">kubectl get <span class=\"brand-active\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 1, "<div id=\"read-progress\"></div><nav class=\"topnav\"><div class=\"topnav-inner\"><a href=\"/\" class=\"nav-brand\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 20 20\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><polygon points=\"10,2 16.25,5.01 17.80,11.78 13.47,17.21 6.53,17.21 2.20,11.78 3.75,5.01\" stroke=\"#00d9ff\" stroke-width=\"1.5\" fill=\"rgba(0,217,255,0.1)\"></polygon> <circle cx=\"10\" cy=\"10\" r=\"2.2\" fill=\"#00d9ff\"></circle></svg><div><div class=\"brand-title\">zex<span style=\"color:var(--cyan)\">.cluster</span></div><div class=\"brand-sub\">kubectl get <span style=\"color:var(--cyan)\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		var templ_7745c5c3_Var2 string
 		templ_7745c5c3_Var2, templ_7745c5c3_Err = templ.JoinStringErrs(active)
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `templ/blog/nav.templ`, Line: 16, Col: 91}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `templ/blog/nav.templ`, Line: 15, Col: 91}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var2))
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "</span></div></div></a><div class=\"nav-spacer\"></div><nav class=\"nav-links\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "</span></div></div></a><div class=\"nav-links\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -90,7 +90,7 @@ func Nav(active string, b Blog) templ.Component {
 				return templ_7745c5c3_Err
 			}
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 11, "<button class=\"nav-cmdk\" id=\"cmdk-btn\">⌘K</button></nav></div></nav>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 11, "<button class=\"cmdk-trigger\" id=\"cmdk-btn\" type=\"button\"><span style=\"color:var(--cyan)\">⌘K</span> <span>kubectl</span></button></div></div></nav>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -119,7 +119,7 @@ func CommandPalette(b Blog) templ.Component {
 			templ_7745c5c3_Var3 = templ.NopComponent
 		}
 		ctx = templ.ClearChildren(ctx)
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 12, "<div class=\"palette-overlay\" id=\"cmd-palette\"><div class=\"palette-backdrop\" id=\"palette-backdrop\"></div><div class=\"palette-modal\"><div class=\"palette-header\"><span class=\"palette-prompt\">$</span> <input class=\"palette-input\" id=\"palette-input\" placeholder=\"kubectl ...\" autocomplete=\"off\"> <span class=\"palette-esc\">esc</span></div><div class=\"palette-items\" id=\"palette-items\"><a href=\"/\" class=\"palette-item\" data-label=\"cd ~/\" data-desc=\"home\"><span class=\"palette-cmd\">cd ~/</span> <span class=\"palette-sub\">home</span> <span class=\"palette-enter\">↵</span></a> <a href=\"/blog\" class=\"palette-item\" data-label=\"get blog\" data-desc=\"all posts\"><span class=\"palette-cmd\">get blog</span> <span class=\"palette-sub\">all posts</span> <span class=\"palette-enter\">↵</span></a> <a href=\"/projects\" class=\"palette-item\" data-label=\"get projects\" data-desc=\"open-source workloads\"><span class=\"palette-cmd\">get projects</span> <span class=\"palette-sub\">open-source workloads</span> <span class=\"palette-enter\">↵</span></a> <a href=\"/about\" class=\"palette-item\" data-label=\"describe engineer\" data-desc=\"resource spec\"><span class=\"palette-cmd\">describe engineer</span> <span class=\"palette-sub\">resource spec</span> <span class=\"palette-enter\">↵</span></a> <a href=\"/404\" class=\"palette-item\" data-label=\"crash pod\" data-desc=\"CrashLoopBackOff demo\"><span class=\"palette-cmd\">crash pod</span> <span class=\"palette-sub\">CrashLoopBackOff demo</span> <span class=\"palette-enter\">↵</span></a> ")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 12, "<div class=\"palette-overlay\" id=\"cmd-palette\"><div class=\"palette-modal\"><div class=\"palette-header\"><span style=\"color:var(--cyan)\">$</span> <input class=\"palette-input\" id=\"palette-input\" placeholder=\"kubectl / navigate / sim (try: az failure, gltm, blog, kmon)...\" autocomplete=\"off\"> <span class=\"chip\">esc</span></div><div class=\"palette-items\" id=\"palette-items\"><a href=\"/\" class=\"palette-item\" data-label=\"cd ~/\" data-desc=\"home control plane\"><span class=\"palette-cmd\">cd ~/</span> <span class=\"palette-sub\">home control plane</span> <span style=\"color:var(--text-dim)\">↵</span></a> <a href=\"/blog\" class=\"palette-item\" data-label=\"get blog\" data-desc=\"all posts & runbooks\"><span class=\"palette-cmd\">get blog</span> <span class=\"palette-sub\">all posts &amp; runbooks</span> <span style=\"color:var(--text-dim)\">↵</span></a> <a href=\"/projects\" class=\"palette-item\" data-label=\"get projects\" data-desc=\"open-source workloads\"><span class=\"palette-cmd\">get projects</span> <span class=\"palette-sub\">open-source workloads</span> <span style=\"color:var(--text-dim)\">↵</span></a> <a href=\"/about\" class=\"palette-item\" data-label=\"describe engineer\" data-desc=\"career spec (staging vs prod)\"><span class=\"palette-cmd\">describe engineer</span> <span class=\"palette-sub\">career spec (staging vs prod)</span> <span style=\"color:var(--text-dim)\">↵</span></a> <a href=\"/404.html\" class=\"palette-item\" data-label=\"crash pod\" data-desc=\"CrashLoopBackOff 404 demo\"><span class=\"palette-cmd\">crash pod</span> <span class=\"palette-sub\">CrashLoopBackOff 404 demo</span> <span style=\"color:var(--text-dim)\">↵</span></a> <a href=\"/#sim-az\" class=\"palette-item\" data-sim=\"az\" data-label=\"az failure\" data-desc=\"sim: trigger AWS AZ-1A outage + SEV-1 incident\"><span class=\"palette-cmd\">az failure</span> <span class=\"palette-sub\">sim: trigger AWS AZ-1A outage + SEV-1 incident</span> <span style=\"color:var(--text-dim)\">↵</span></a> <a href=\"/#sim-push\" class=\"palette-item\" data-sim=\"push\" data-label=\"git push\" data-desc=\"sim: ArgoCD rolling deployment\"><span class=\"palette-cmd\">git push</span> <span class=\"palette-sub\">sim: ArgoCD rolling deployment</span> <span style=\"color:var(--text-dim)\">↵</span></a> <a href=\"/#sim-drift\" class=\"palette-item\" data-sim=\"drift\" data-label=\"inject drift\" data-desc=\"sim: manual kubectl edit + ArgoCD self-heal\"><span class=\"palette-cmd\">inject drift</span> <span class=\"palette-sub\">sim: manual kubectl edit + ArgoCD self-heal</span> <span style=\"color:var(--text-dim)\">↵</span></a> <a href=\"/#sim-gltm\" class=\"palette-item\" data-sim=\"gltm\" data-label=\"focus gltm\" data-desc=\"sim: zoom to Multi-AZ GLTM (Mimir/Loki)\"><span class=\"palette-cmd\">focus gltm</span> <span class=\"palette-sub\">sim: zoom to Multi-AZ GLTM (Mimir/Loki)</span> <span style=\"color:var(--text-dim)\">↵</span></a> <a href=\"/#sim-ascii\" class=\"palette-item\" data-sim=\"ascii\" data-label=\"mode ascii\" data-desc=\"sim: switch hero viewport to live ASCII\"><span class=\"palette-cmd\">mode ascii</span> <span class=\"palette-sub\">sim: switch hero viewport to live ASCII</span> <span style=\"color:var(--text-dim)\">↵</span></a> ")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -131,7 +131,7 @@ func CommandPalette(b Blog) templ.Component {
 			var templ_7745c5c3_Var4 templ.SafeURL
 			templ_7745c5c3_Var4, templ_7745c5c3_Err = templ.JoinURLErrs(templ.SafeURL(p.URL))
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `templ/blog/nav.templ`, Line: 83, Col: 46}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `templ/blog/nav.templ`, Line: 108, Col: 46}
 			}
 			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var4))
 			if templ_7745c5c3_Err != nil {
@@ -144,7 +144,7 @@ func CommandPalette(b Blog) templ.Component {
 			var templ_7745c5c3_Var5 string
 			templ_7745c5c3_Var5, templ_7745c5c3_Err = templ.JoinStringErrs("get post/" + p.Slug)
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `templ/blog/nav.templ`, Line: 83, Col: 103}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `templ/blog/nav.templ`, Line: 108, Col: 103}
 			}
 			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var5))
 			if templ_7745c5c3_Err != nil {
@@ -157,7 +157,7 @@ func CommandPalette(b Blog) templ.Component {
 			var templ_7745c5c3_Var6 string
 			templ_7745c5c3_Var6, templ_7745c5c3_Err = templ.JoinStringErrs(p.Title)
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `templ/blog/nav.templ`, Line: 83, Col: 125}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `templ/blog/nav.templ`, Line: 108, Col: 125}
 			}
 			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var6))
 			if templ_7745c5c3_Err != nil {
@@ -170,7 +170,7 @@ func CommandPalette(b Blog) templ.Component {
 			var templ_7745c5c3_Var7 string
 			templ_7745c5c3_Var7, templ_7745c5c3_Err = templ.JoinStringErrs("get post/" + p.Slug)
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `templ/blog/nav.templ`, Line: 84, Col: 68}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `templ/blog/nav.templ`, Line: 109, Col: 68}
 			}
 			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var7))
 			if templ_7745c5c3_Err != nil {
@@ -183,13 +183,13 @@ func CommandPalette(b Blog) templ.Component {
 			var templ_7745c5c3_Var8 string
 			templ_7745c5c3_Var8, templ_7745c5c3_Err = templ.JoinStringErrs(p.Title)
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `templ/blog/nav.templ`, Line: 85, Col: 55}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `templ/blog/nav.templ`, Line: 110, Col: 55}
 			}
 			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var8))
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 18, "</span> <span class=\"palette-enter\">↵</span></a> ")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 18, "</span> <span style=\"color:var(--text-dim)\">↵</span></a> ")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -202,7 +202,7 @@ func CommandPalette(b Blog) templ.Component {
 			var templ_7745c5c3_Var9 templ.SafeURL
 			templ_7745c5c3_Var9, templ_7745c5c3_Err = templ.JoinURLErrs(templ.SafeURL(p.ProjectURL))
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `templ/blog/nav.templ`, Line: 90, Col: 53}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `templ/blog/nav.templ`, Line: 115, Col: 53}
 			}
 			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var9))
 			if templ_7745c5c3_Err != nil {
@@ -215,7 +215,7 @@ func CommandPalette(b Blog) templ.Component {
 			var templ_7745c5c3_Var10 string
 			templ_7745c5c3_Var10, templ_7745c5c3_Err = templ.JoinStringErrs("open " + p.Kind + "/" + p.Name)
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `templ/blog/nav.templ`, Line: 90, Col: 121}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `templ/blog/nav.templ`, Line: 115, Col: 121}
 			}
 			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var10))
 			if templ_7745c5c3_Err != nil {
@@ -228,7 +228,7 @@ func CommandPalette(b Blog) templ.Component {
 			var templ_7745c5c3_Var11 string
 			templ_7745c5c3_Var11, templ_7745c5c3_Err = templ.JoinStringErrs(p.Description)
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `templ/blog/nav.templ`, Line: 90, Col: 149}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `templ/blog/nav.templ`, Line: 115, Col: 149}
 			}
 			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var11))
 			if templ_7745c5c3_Err != nil {
@@ -241,7 +241,7 @@ func CommandPalette(b Blog) templ.Component {
 			var templ_7745c5c3_Var12 string
 			templ_7745c5c3_Var12, templ_7745c5c3_Err = templ.JoinStringErrs("open " + p.Kind + "/" + p.Name)
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `templ/blog/nav.templ`, Line: 91, Col: 79}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `templ/blog/nav.templ`, Line: 116, Col: 79}
 			}
 			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var12))
 			if templ_7745c5c3_Err != nil {
@@ -254,18 +254,18 @@ func CommandPalette(b Blog) templ.Component {
 			var templ_7745c5c3_Var13 string
 			templ_7745c5c3_Var13, templ_7745c5c3_Err = templ.JoinStringErrs(p.Description)
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `templ/blog/nav.templ`, Line: 92, Col: 61}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `templ/blog/nav.templ`, Line: 117, Col: 61}
 			}
 			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var13))
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 24, "</span> <span class=\"palette-enter\">↵</span></a>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 24, "</span> <span style=\"color:var(--text-dim)\">↵</span></a>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 25, "</div></div></div><script>\n(function() {\n    const overlay = document.getElementById('cmd-palette');\n    const input   = document.getElementById('palette-input');\n    const items   = document.querySelectorAll('.palette-item');\n    let active    = -1;\n\n    function open() {\n        overlay.classList.add('open');\n        input.value = '';\n        input.focus();\n        filter('');\n        active = -1;\n    }\n    function close() {\n        overlay.classList.remove('open');\n        active = -1;\n    }\n    function filter(q) {\n        const lower = q.toLowerCase();\n        items.forEach(item => {\n            const label = (item.dataset.label || '').toLowerCase();\n            const desc  = (item.dataset.desc || '').toLowerCase();\n            item.style.display = (!q || label.includes(lower) || desc.includes(lower)) ? '' : 'none';\n        });\n        setActive(-1);\n    }\n    function setActive(idx) {\n        items.forEach((el, i) => el.classList.toggle('active', i === idx));\n        active = idx;\n    }\n    function visibleItems() {\n        return Array.from(items).filter(el => el.style.display !== 'none');\n    }\n\n    document.getElementById('cmdk-btn')?.addEventListener('click', open);\n    document.getElementById('palette-backdrop')?.addEventListener('click', close);\n    input?.addEventListener('input', () => filter(input.value));\n    input?.addEventListener('keydown', e => {\n        const vis = visibleItems();\n        if (e.key === 'ArrowDown') { e.preventDefault(); setActive(Math.min(active + 1, vis.length - 1)); }\n        if (e.key === 'ArrowUp')   { e.preventDefault(); setActive(Math.max(active - 1, 0)); }\n        if (e.key === 'Enter' && active >= 0) { vis[active]?.click(); close(); }\n        if (e.key === 'Escape') close();\n    });\n    document.addEventListener('keydown', e => {\n        if ((e.metaKey || e.ctrlKey) && e.key === 'k') { e.preventDefault(); overlay.classList.contains('open') ? close() : open(); }\n        if (e.key === 'Escape' && overlay.classList.contains('open')) close();\n    });\n})();\n</script>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 25, "</div></div></div><script>\n(function() {\n    const overlay = document.getElementById('cmd-palette');\n    const input   = document.getElementById('palette-input');\n    const items   = document.querySelectorAll('.palette-item');\n    let active    = -1;\n\n    function open() { overlay.classList.add('open'); input.value = ''; input.focus(); filter(''); active = -1; }\n    function close() { overlay.classList.remove('open'); active = -1; }\n    function filter(q) {\n        const lower = q.toLowerCase();\n        items.forEach(item => {\n            const label = (item.dataset.label || '').toLowerCase();\n            const desc  = (item.dataset.desc || '').toLowerCase();\n            item.style.display = (!q || label.includes(lower) || desc.includes(lower)) ? '' : 'none';\n        });\n        setActive(-1);\n    }\n    function setActive(idx) {\n        const vis = visibleItems();\n        items.forEach(el => el.classList.remove('active'));\n        if (idx >= 0 && vis[idx]) vis[idx].classList.add('active');\n        active = idx;\n    }\n    function visibleItems() { return Array.from(items).filter(el => el.style.display !== 'none'); }\n\n    items.forEach(item => {\n        item.addEventListener('click', e => {\n            const simAct = item.dataset.sim;\n            if (simAct && window.__zexSim) {\n                e.preventDefault();\n                if (simAct === 'az') window.__zexSim.triggerAZFailure();\n                else if (simAct === 'push') window.__zexSim.triggerGitPush();\n                else if (simAct === 'drift') window.__zexSim.triggerDrift();\n                else if (simAct === 'gltm') window.__zexSim.setCameraPreset('gltm');\n                else if (simAct === 'ascii') window.__zexSim.setVpMode('ascii');\n                close();\n            }\n        });\n    });\n\n    document.getElementById('cmdk-btn')?.addEventListener('click', open);\n    overlay?.addEventListener('click', e => { if (e.target === overlay) close(); });\n    input?.addEventListener('input', () => filter(input.value));\n    input?.addEventListener('keydown', e => {\n        const vis = visibleItems();\n        if (e.key === 'ArrowDown') { e.preventDefault(); setActive(Math.min(active + 1, vis.length - 1)); }\n        if (e.key === 'ArrowUp')   { e.preventDefault(); setActive(Math.max(active - 1, 0)); }\n        if (e.key === 'Enter' && active >= 0) { vis[active]?.click(); close(); }\n        if (e.key === 'Escape') close();\n    });\n    document.addEventListener('keydown', e => {\n        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); overlay.classList.contains('open') ? close() : open(); }\n        if (e.key === 'Escape' && overlay.classList.contains('open')) close();\n    });\n})();\n</script>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}

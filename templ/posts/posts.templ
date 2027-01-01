@@ -1,91 +1,120 @@
 package posts
 
 import (
-    "context"
-    "io"
-    "strings"
-    "time"
-    "github.com/ZeljkoBenovic/gozex/templ/blog"
+	"context"
+	"io"
+	"strconv"
+	"strings"
+	"github.com/ZeljkoBenovic/gozex/templ/blog"
 )
 
 func uniquePostTags(posts []blog.Post) []string {
-    seen := make(map[string]bool)
-    tags := []string{"all"}
-    for _, p := range posts {
-        if p.Tag != "" && !seen[p.Tag] {
-            seen[p.Tag] = true
-            tags = append(tags, p.Tag)
-        }
-    }
-    return tags
-}
-
-func ageStr(d time.Time) string {
-    now := time.Now()
-    diff := now.Sub(d)
-    days := int(diff.Hours() / 24)
-    if days < 1 {
-        return "today"
-    }
-    if days < 365 {
-        return strings.TrimSpace(strings.TrimRight(d.Format("Jan 2"), "") + "")
-    }
-    return d.Format("Jan 2006")
+	seen := make(map[string]bool)
+	tags := []string{"all"}
+	for _, p := range posts {
+		if p.Tag != "" && !seen[p.Tag] {
+			seen[p.Tag] = true
+			tags = append(tags, p.Tag)
+		}
+	}
+	return tags
 }
 
 templ Body(b blog.Blog) {
 <body>
 @blog.Nav("blog", b)
-<div class="container page-enter">
-<div class="blog-page">
+<main class="shell page-enter">
 
-    <div class="blog-page-header">
-        <div class="page-mono-label">$ kubectl get posts --all-namespaces</div>
-        <h1 class="page-h1">notes from<br/><span style="color:var(--accent)">the cluster</span></h1>
+    <div class="ox-frame page-banner">
+        <div class="page-cmd">$ kubectl get posts --all-namespaces --sort-by=.metadata.creationTimestamp</div>
+        <h1 class="page-h1">notes from <span style="color:var(--cyan)">the cluster</span></h1>
+        <p style="margin-top:12px;max-width:640px;font-size:14.5px;line-height:1.7;">
+            Production runbooks, Go tooling deep-dives, Kubernetes storage &amp; SRE practices, and lessons learned running high-throughput infrastructure.
+        </p>
+        <div class="page-meta-strip">
+            <span>POSTS: <strong style="color:var(--text)">{ strconv.Itoa(len(b.Posts)) } published</strong></span>
+            <span>NAMESPACES: <strong style="color:var(--green)">{ strings.Join(uniquePostTags(b.Posts)[1:], " · ") }</strong></span>
+        </div>
     </div>
 
-    <div class="blog-toolbar">
-        <div class="search-wrap">
-            <span class="search-label">grep</span>
-            <input class="search-input" id="blog-search" placeholder="filter posts..." type="text"/>
+    if len(b.Posts) > 0 {
+        <a href={ templ.SafeURL(b.Posts[0].URL) } class="ox-frame featured-post">
+            <div class="featured-left">
+                <div style="display:flex;gap:8px;align-items:center;margin-bottom:12px;flex-wrap:wrap;">
+                    <span class="chip chip-cyan">★ Latest Runbook</span>
+                    if b.Posts[0].Tag != "" {
+                        <span class="chip">{ b.Posts[0].Tag }</span>
+                    }
+                    <span style="font-family:var(--font-mono);font-size:11px;color:var(--text-dim)">
+                        { b.Posts[0].Date.Format("2006-01-02") }
+                        if b.Posts[0].ReadTime != "" {
+                            { " · " + b.Posts[0].ReadTime + " read" }
+                        }
+                    </span>
+                </div>
+                <h2 style="font-size:24px;color:var(--text);line-height:1.2;margin-bottom:10px;">{ b.Posts[0].Title }</h2>
+                if b.Posts[0].Summary != "" {
+                    <p style="font-size:13.5px;line-height:1.65;margin-bottom:16px;">{ b.Posts[0].Summary }</p>
+                }
+                <span class="btn btn-cyan">read runbook →</span>
+            </div>
+            <div class="featured-right">
+                <div style="color:var(--text-dim);margin-bottom:6px;"># latest entry in ~/blog/</div>
+                <div><span style="color:var(--cyan)">$</span> kubectl describe post/{ b.Posts[0].Slug }</div>
+                <div style="color:var(--green);margin-top:6px;">✓ Status: Published · Ready 1/1</div>
+                <div style="color:var(--text-dim);margin-top:6px;">Namespace: <span style="color:var(--cyan)">{ b.Posts[0].Tag }</span></div>
+            </div>
+        </a>
+    }
+
+    <div class="toolbar">
+        <div class="search-box">
+            <span style="font-family:var(--font-mono);font-size:11px;color:var(--cyan)">grep</span>
+            <input id="blog-search" placeholder="filter posts by title or topic..." type="text"/>
         </div>
-        <div class="tag-pills" id="tag-pills">
+        <div style="display:flex;gap:6px;flex-wrap:wrap;" id="tag-pills">
             for i, tag := range uniquePostTags(b.Posts) {
                 if i == 0 {
-                    <button class="tag-pill tag-pill-active" data-tag={ tag }>{ tag }</button>
+                    <button class="pill tag-pill active" data-tag={ tag } type="button">{ tag }</button>
                 } else {
-                    <button class="tag-pill" data-tag={ tag }>{ tag }</button>
+                    <button class="pill tag-pill" data-tag={ tag } type="button">{ tag }</button>
                 }
             }
         </div>
     </div>
 
     <div class="blog-table">
-        <div class="blog-table-header">
-            <div>age</div>
-            <div>name</div>
-            <div>kind</div>
+        <div class="blog-th">
+            <div>date</div>
+            <div>article</div>
+            <div>namespace</div>
             <div>read</div>
+            <div style="text-align:right">status</div>
         </div>
         <div id="blog-rows">
             for _, p := range b.Posts {
-                <a href={ templ.SafeURL(p.URL) } class="blog-row"
-                   data-title={ strings.ToLower(p.Title) }
+                <a href={ templ.SafeURL(p.URL) } class="blog-tr blog-row"
+                   data-title={ strings.ToLower(p.Title + " " + p.Summary) }
                    data-tag={ p.Tag }>
-                    <div class="blog-age">{ p.Date.Format("2006-01-02") }</div>
-                    <div class="blog-title">{ p.Title }</div>
+                    <div style="font-family:var(--font-mono);font-size:11px;color:var(--cyan)">{ p.Date.Format("2006-01-02") }</div>
+                    <div>
+                        <div class="btr-title">{ p.Title }</div>
+                        if p.Summary != "" {
+                            <div class="btr-sub">{ p.Summary }</div>
+                        }
+                    </div>
                     <div><span class="chip">{ p.Tag }</span></div>
-                    <div class="blog-read">{ p.ReadTime }</div>
+                    <div style="font-family:var(--font-mono);font-size:11px;color:var(--text-dim)">{ p.ReadTime }</div>
+                    <div style="text-align:right"><span class="chip chip-green">Ready</span></div>
                 </a>
             }
         </div>
-        <div id="blog-empty" class="blog-empty" style="display:none">
-            $ no resources found matching &quot;<span class="blog-empty-query" id="empty-query"></span>&quot;
+        <div id="blog-empty" style="display:none;padding:22px 16px;font-family:var(--font-mono);font-size:12px;color:var(--text-dim);">
+            $ no resources found matching &quot;<span id="empty-query" style="color:var(--cyan)"></span>&quot;
         </div>
     </div>
 
-</div>
-</div>
+</main>
 @blog.Footer(b)
 <script>
 (function() {
@@ -104,26 +133,20 @@ templ Body(b blog.Blog) {
             const tag   = row.dataset.tag || '';
             const matchSearch = !q || title.includes(q);
             const matchTag    = activeTag === 'all' || tag === activeTag;
-            if (matchSearch && matchTag) { row.style.display = ''; visible++; }
-            else { row.style.display = 'none'; }
+            row.style.display = (matchSearch && matchTag) ? '' : 'none';
+            if (matchSearch && matchTag) visible++;
         });
-        if (visible === 0) {
-            emptyState.style.display = '';
-            if (emptyQuery) emptyQuery.textContent = searchInput?.value || activeTag;
-        } else {
-            emptyState.style.display = 'none';
-        }
+        if (emptyState) emptyState.style.display = visible === 0 ? '' : 'none';
+        if (emptyQuery) emptyQuery.textContent = searchInput?.value || activeTag;
     }
 
     searchInput?.addEventListener('input', filterRows);
-    tagPills.forEach(pill => {
-        pill.addEventListener('click', () => {
-            tagPills.forEach(p => p.classList.remove('tag-pill-active'));
-            pill.classList.add('tag-pill-active');
-            activeTag = pill.dataset.tag;
-            filterRows();
-        });
-    });
+    tagPills.forEach(pill => pill.addEventListener('click', () => {
+        tagPills.forEach(p => p.classList.remove('active'));
+        pill.classList.add('active');
+        activeTag = pill.dataset.tag;
+        filterRows();
+    }));
 })();
 </script>
 </body>
@@ -132,55 +155,103 @@ templ Body(b blog.Blog) {
 templ Post(postContent templ.Component, p blog.Post, b blog.Blog, prevPost blog.Post, nextPost blog.Post) {
 <body>
 @blog.Nav("blog", b)
-<div class="container page-enter">
+<main class="shell page-enter">
 
-    <a href="/blog" class="post-back">← cd ~/blog</a>
+    <div style="margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+        <a href="/blog" class="btn">← cd ~/blog</a>
+        <span style="font-family:var(--font-mono);font-size:11px;color:var(--text-dim)">~/blog/<span style="color:var(--cyan)">{ p.Slug }.md</span></span>
+    </div>
 
-    <div class="post-header">
-        <div class="post-crumb">~/blog/<span class="post-crumb-slug">{ p.Slug }.md</span></div>
-        <h1 class="post-h1">{ p.Title }</h1>
-        <div class="post-meta-row">
-            <span>{ p.Date.Format("2006-01-02") }</span>
-            <span>·</span>
-            if p.ReadTime != "" {
-                <span>{ p.ReadTime } read</span>
-                <span>·</span>
+    <div class="reader-grid">
+        <article class="post-article ox-frame">
+            <div class="post-hero">
+                <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                    if p.Tag != "" {
+                        <span class="chip chip-cyan">{ p.Tag }</span>
+                    }
+                    <span class="chip chip-green">PUBLISHED</span>
+                    <span style="font-family:var(--font-mono);font-size:11px;color:var(--text-dim)">
+                        { p.Date.Format("2006-01-02") }
+                        if p.ReadTime != "" {
+                            { " · " + p.ReadTime + " read" }
+                        }
+                    </span>
+                </div>
+                <h1 class="post-h1">{ p.Title }</h1>
+                <div style="font-family:var(--font-mono);font-size:11px;color:var(--text-dim)">
+                    author: <strong style="color:var(--text)">{ b.Name }</strong> · Platform Engineer @ { b.Company }
+                </div>
+            </div>
+
+            <div class="post-body" id="post-body">
+                @postContent
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:18px 28px;border-top:1px solid var(--line);background:var(--bg-deep);">
+                <div>
+                    if prevPost.Slug != "" {
+                        <a href={ templ.SafeURL(prevPost.URL) } class="btn" style="width:100%;justify-content:flex-start;">← { prevPost.Title }</a>
+                    }
+                </div>
+                <div style="text-align:right">
+                    if nextPost.Slug != "" {
+                        <a href={ templ.SafeURL(nextPost.URL) } class="btn" style="width:100%;justify-content:flex-end;">{ nextPost.Title } →</a>
+                    }
+                </div>
+            </div>
+        </article>
+
+        <aside class="post-sidebar">
+            if len(p.TOC) > 0 {
+                <div class="side-card">
+                    <div class="side-title">## Table of Contents</div>
+                    for _, item := range p.TOC {
+                        <a class="toc-link" href={ templ.SafeURL("#" + item.ID) }>{ item.Title }</a>
+                    }
+                </div>
             }
-            <span class="chip">{ p.Tag }</span>
-        </div>
+            <div class="side-card">
+                <div class="side-title">Resource Spec</div>
+                <div style="display:flex;flex-direction:column;gap:7px;color:var(--text-muted);">
+                    <div>kind: <span style="color:var(--cyan)">Runbook</span></div>
+                    if p.Tag != "" {
+                        <div>namespace: <span style="color:var(--text)">{ p.Tag }</span></div>
+                    }
+                    if p.ReadTime != "" {
+                        <div>readTime: <span style="color:var(--green)">{ p.ReadTime }</span></div>
+                    }
+                    <div>source: <a href={ templ.SafeURL(b.GitHubURL) } target="_blank" rel="noopener noreferrer" style="color:var(--cyan);text-decoration:none;">github ↗</a></div>
+                </div>
+            </div>
+        </aside>
     </div>
 
-    <div class="post-body">
-        @postContent
-    </div>
-
-    <div class="post-nav">
-        if prevPost.Slug != "" {
-            <a href={ templ.SafeURL(prevPost.URL) } class="post-nav-card">
-                <div class="post-nav-label">← prev</div>
-                <div class="post-nav-title">{ prevPost.Title }</div>
-            </a>
-        } else {
-            <div></div>
-        }
-        if nextPost.Slug != "" {
-            <a href={ templ.SafeURL(nextPost.URL) } class="post-nav-card" style="text-align:right">
-                <div class="post-nav-label">next →</div>
-                <div class="post-nav-title">{ nextPost.Title }</div>
-            </a>
-        } else {
-            <div></div>
-        }
-    </div>
-
-</div>
+</main>
 @blog.Footer(b)
+<script>
+(function() {
+    // Scroll reading progress bar
+    const bar = document.getElementById('read-progress');
+    window.addEventListener('scroll', () => {
+        const h = document.documentElement.scrollHeight - window.innerHeight;
+        if (bar) bar.style.width = (h > 0 ? Math.min(100, (window.scrollY / h) * 100) : 0) + '%';
+    });
+    // Inject one-click copy buttons into all Markdown code blocks
+    document.querySelectorAll('#post-body pre').forEach(pre => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'copy-btn code-copy-float';
+        btn.textContent = 'copy';
+        pre.appendChild(btn);
+    });
+})();
+</script>
 </body>
 }
 
 func Unsafe(html string) templ.Component {
-    return templ.ComponentFunc(func(ctx context.Context, w io.Writer) (err error) {
-        _, err = io.WriteString(w, html)
-        return
-    })
+	return templ.ComponentFunc(func(ctx context.Context, w io.Writer) (err error) {
+		_, err = io.WriteString(w, html)
+		return
+	})
 }

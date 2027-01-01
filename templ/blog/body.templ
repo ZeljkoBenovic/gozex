@@ -1,150 +1,320 @@
 package blog
 
 import (
-    "strconv"
-    "strings"
+	"strconv"
+	"strings"
 )
 
 templ Body(b Blog) {
 <body>
 @Nav("home", b)
-<div class="container page-enter">
+<main class="shell page-enter">
 
-    <!-- HERO -->
-    <div class="hero-grid">
+    <!-- HERO CONTROL PLANE -->
+    <div class="ox-frame">
+        <div class="top-ribbon">
+            <span><span class="pulse" style="margin-right:6px;"></span>SYS // CONSENSYS · MULTI-AZ EKS + GLTM</span>
+            <span>REV // <strong style="color:var(--text)" id="rev-tag">v2.3.1</strong> · ARGOCD <strong id="sync-badge" style="color:var(--green)">SYNCED</strong></span>
+            <span>ENGINE // <strong style="color:var(--cyan)">WASM32</strong> · <span id="wasm-size-ribbon">18.4 KB</span> · 0 GC</span>
+        </div>
 
-        <!-- Left: text column -->
-        <div>
-            <div class="hero-chips">
-                <span class="chip chip-accent">● engineer.yaml</span>
-                <span class="chip chip-green">ready 1/1</span>
+        <div class="hero-grid">
+            <div class="hero-left">
+                <div>
+                    <div style="display:flex;gap:7px;flex-wrap:wrap;">
+                        <span class="chip chip-cyan">● Platform Engineer @ Consensys</span>
+                        <span class="chip chip-green">SLO 100%</span>
+                        <span class="chip chip-amber">Staff · Staging</span>
+                    </div>
+                    <h1 class="hero-h1">
+                        Shipping <span style="color:var(--cyan)">k8s</span> &amp;<br/>
+                        resilient infra<br/>
+                        at scale.
+                    </h1>
+                    <p class="hero-bio">{ b.Bio }</p>
+                    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                        <a href={ templ.SafeURL(b.GitHubURL) } class="btn btn-cyan" target="_blank" rel="noopener noreferrer">github ↗</a>
+                        <a href={ templ.SafeURL(b.LinkedInURL) } class="btn" target="_blank" rel="noopener noreferrer">linkedin</a>
+                        <a href="/about" class="btn">describe spec</a>
+                    </div>
+                </div>
+                <div style="border-top:1px solid var(--line);padding-top:14px;font-family:var(--font-mono);font-size:11px;color:var(--text-dim);display:flex;align-items:center;gap:8px;">
+                    <span class="pulse"></span>
+                    <span>uptime <span id="uptime-tick" style="color:var(--text-muted)">0d 00h 00m 00s</span> · ns: <span style="color:var(--cyan)">consensys</span></span>
+                </div>
             </div>
-            <h1 class="hero-h1 glitch">
-                Staff platform<br/>
-                engineer, shipping<br/>
-                <span style="color:var(--accent)">k8s</span> at scale.
-            </h1>
-            <p class="hero-bio">{ b.Bio }</p>
-            <div class="hero-buttons">
-                <a href={ templ.SafeURL(b.GitHubURL) } class="btn btn-accent" target="_blank" rel="noopener noreferrer">github ↗</a>
-                <a href={ templ.SafeURL(b.LinkedInURL) } class="btn btn-ghost" target="_blank" rel="noopener noreferrer">linkedin</a>
-                <a href="/about" class="btn btn-ghost">describe spec</a>
-            </div>
-            <div class="hero-uptime">
-                <span class="pulse-wrap">
-                    <span class="pulse-ring"></span>
-                    <span class="pulse-dot"></span>
-                </span>
-                <span>uptime <span id="uptime-tick">0d 00h 00m 00s</span></span>
+
+            <div class="hero-right">
+                <div class="vp-header">
+                    <div class="vp-tabs">
+                        <button class="vptab active" data-mode="iso" type="button">iso-cluster.wasm</button>
+                        <button class="vptab" data-mode="ascii" type="button">ascii-live.wasm</button>
+                        <button class="vptab" data-mode="yaml" type="button">engineer.yaml</button>
+                    </div>
+                    <span style="color:var(--text-dim)">drag to pan · click blocks to trace · <strong style="color:var(--cyan)">⌘K</strong></span>
+                </div>
+
+                <div class="vp-stage">
+                    <canvas id="canvas-v2"></canvas>
+                    <pre id="ascii-v2"></pre>
+                    <div id="yaml-v2">@templ.Raw(`<span style="color:var(--text-dim)"># zeljko.benovic.v2.yaml — synced via ArgoCD</span>
+<span style="color:#8cb4ff">apiVersion</span>: platform.zex.io/v2
+<span style="color:#8cb4ff">kind</span>: <span style="color:var(--cyan)">Engineer</span>
+<span style="color:#8cb4ff">metadata</span>:
+  <span style="color:#8cb4ff">name</span>: <span style="color:var(--green)">"Željko Benović"</span>
+  <span style="color:#8cb4ff">namespace</span>: consensys
+  <span style="color:#8cb4ff">annotations</span>:
+    <span style="color:#8cb4ff">argocd.argoproj.io/sync-wave</span>: <span style="color:var(--amber)">"0"</span>
+    <span style="color:#8cb4ff">promotion.zex.io/staff-target</span>: <span style="color:var(--amber)">"staging"</span>
+<span style="color:#8cb4ff">spec</span>:
+  <span style="color:#8cb4ff">replicas</span>: <span style="color:var(--amber)">1</span>  <span style="color:var(--text-dim)"># irreplaceable</span>
+  <span style="color:#8cb4ff">nodePools</span>: [<span style="color:var(--cyan)">eks-multi-az</span>, <span style="color:var(--cyan)">karpenter-spot</span>, <span style="color:var(--cyan)">gltm-mimir</span>]
+  <span style="color:#8cb4ff">languages</span>: [<span style="color:var(--green)">go</span>, <span style="color:var(--green)">python</span>, <span style="color:var(--green)">bash</span>]
+  <span style="color:#8cb4ff">status</span>: <span style="color:var(--green)">Healthy / Synced</span>`)</div>
+
+                    <div class="vp-hud-top" id="v2-hud-top">
+                        <div class="hud-pill pkt-legend">
+                            <span><span class="pkt-dot" style="background:#00d9ff"></span>mTLS</span>
+                            <span><span class="pkt-dot" style="background:#ff9f1c"></span>remote_write</span>
+                            <span><span class="pkt-dot" style="background:#a78bfa"></span>logs/otlp</span>
+                            <span style="color:var(--text-dim)">·</span>
+                            <span id="v2-pps" style="color:var(--text)">240 pkt/s</span>
+                        </div>
+                        <div class="hud-pill">WASM TICK: <span id="v2-tick" style="color:var(--green)">118 µs</span> · 60 FPS</div>
+                    </div>
+
+                    <div class="vp-hud-bot" id="v2-hud-bot">
+                        <div class="reconcile-stream" id="v2-log">
+                            <span style="color:var(--green)">[argocd]</span> desired == live (v2.3.1) · remote_write streaming to Multi-AZ GLTM
+                        </div>
+                        <div class="pan-controls">
+                            <button class="pan-btn cam-btn active" data-cam="all" type="button">All</button>
+                            <button class="pan-btn cam-btn" data-cam="eks" type="button">EKS</button>
+                            <button class="pan-btn cam-btn" data-cam="gltm" type="button">GLTM</button>
+                            <button class="pan-btn" id="btn-zoom-in" type="button">+</button>
+                            <button class="pan-btn" id="btn-zoom-out" type="button">−</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="vp-actions">
+                    <button class="btn btn-cyan"    id="act-push" type="button">↑ git push</button>
+                    <button class="btn btn-amber"   id="act-drift" type="button">⚠ Drift</button>
+                    <button class="btn btn-crimson" id="act-chaos" type="button">⚡ Kill Pod</button>
+                    <button class="btn btn-crimson" id="act-az-fail" type="button">🔥 AZ-1A Fail</button>
+                    <button class="btn btn-green"   id="act-spike" type="button">▲ tpser</button>
+                    <button class="btn"             id="act-inc-toggle" type="button">🚨 Incident</button>
+                    <button class="btn vp-actions-reset" id="act-reset" type="button">↺ Reset</button>
+                </div>
             </div>
         </div>
 
-        <!-- Right: YAML manifest card -->
-        <div class="yaml-card">
-            <div class="yaml-card-header">
-                <span>engineer.yaml</span>
-                <span class="yaml-card-header-right">kubectl apply ⏎</span>
+        <div class="telemetry-bar">
+            <div class="tel-cell"><div class="tel-k">Selected Workload</div><div class="tel-v" id="tel-name" style="color:var(--cyan)">all workloads (overview)</div></div>
+            <div class="tel-cell"><div class="tel-k">Layer / Zone</div><div class="tel-v" id="tel-zone">Consensys EKS + GLTM</div></div>
+            <div class="tel-cell"><div class="tel-k">Reconcile State</div><div class="tel-v" id="tel-state" style="color:var(--green)">18/18 Ready</div></div>
+            <div class="tel-cell"><div class="tel-k">Details</div><div class="tel-v" id="tel-desc" style="color:var(--text-muted);font-size:11px;">Click any block to highlight live connections &amp; packets</div></div>
+        </div>
+    </div>
+
+    <!-- STAT STRIP -->
+    <div class="stat-strip">
+        <div class="stat-item"><div class="stat-label">Karpenter Bin-Packing</div><div class="stat-val" style="color:var(--cyan)">-60%</div><div class="stat-sub">EKS compute spend via Spot topologies</div></div>
+        <div class="stat-item"><div class="stat-label">Production SLO</div><div class="stat-val" style="color:var(--green)">100%</div><div class="stat-sub">Public RPC &amp; P2P uptime at Consensys</div></div>
+        <div class="stat-item"><div class="stat-label">Open-Source Go Tools</div><div class="stat-val">{ strconv.Itoa(len(b.Projects)) } repos</div><div class="stat-sub">gombak, tsbc, kmon, tpser, govein…</div></div>
+        <div class="stat-item"><div class="stat-label">Interactive Runtime</div><div class="stat-val" id="wasm-size-stat" style="color:var(--cyan)">18 KB</div><div class="stat-sub">Zero-GC WebAssembly simulation kernel</div></div>
+    </div>
+
+    <!-- INCIDENT COMMANDER PANEL -->
+    <div class="inc-deck ox-frame" id="inc-deck">
+        <div class="inc-topbar">
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                <span id="inc-dot" class="pulse"></span>
+                <span style="color:var(--text);font-weight:600;">INCIDENT RESPONSE // ON-CALL &amp; RCA</span>
+                <span class="chip chip-green" id="inc-status-chip">ALL SYSTEMS OPERATIONAL</span>
             </div>
-            <div class="yaml-body">
-                <div class="yaml-gutter">
-                    for i := range 17 {
-                        <div>{ strconv.Itoa(i + 1) }</div>
-                    }
+            <div style="display:flex;gap:8px;align-items:center;">
+                <span style="color:var(--text-dim)">IC: <strong style="color:var(--text)">{ b.Name }</strong></span>
+                <button class="btn btn-crimson" id="btn-open-declare" type="button" style="padding:4px 10px;font-size:10px;">+ Declare Incident</button>
+            </div>
+        </div>
+        <div class="inc-declare-form" id="inc-declare-form">
+            <select class="inc-select" id="inc-sev"><option value="SEV-1">SEV-1 · Critical</option><option value="SEV-2">SEV-2 · Major</option></select>
+            <select class="inc-select" id="inc-preset">
+                <option value="AZ-1A EKS network partition — RPC p99 elevated">Preset: AZ-1A Network Partition</option>
+                <option value="Consensus P2P peer sync stall on sequencer pods">Preset: P2P Sync Stall</option>
+                <option value="ArgoCD sync lock during Helm chart promotion">Preset: ArgoCD Sync Lock</option>
+                <option value="Karpenter Spot interruption storm in eu-west-1b">Preset: Spot Interruption Storm</option>
+            </select>
+            <input class="inc-input" id="inc-custom" placeholder="Or type a custom incident summary..."/>
+            <button class="btn btn-crimson" id="btn-submit-inc" type="button">🚨 Page On-Call</button>
+            <button class="btn" id="btn-cancel-inc" type="button">Cancel</button>
+        </div>
+        <div class="inc-body">
+            <div class="inc-active-pane" id="inc-active-pane"></div>
+            <div class="inc-history-pane">
+                <div style="font-family:var(--font-mono);font-size:10px;color:var(--text-dim);text-transform:uppercase;letter-spacing:0.8px;margin-bottom:6px;">Recent Post-Mortems &amp; Game Days</div>
+                <div id="inc-history-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- GRAFANA / PROMETHEUS / LOKI OBSERVABILITY DECK -->
+    <div class="obs-deck ox-frame">
+        <div class="obs-topbar">
+            <div style="display:flex;align-items:center;gap:10px;">
+                <span style="color:var(--amber)">◈</span>
+                <span style="color:var(--text);font-weight:600;">OBSERVABILITY // PROMETHEUS · GRAFANA · LOKI</span>
+                <span class="obs-alert-badge" id="prom-alert-badge">ALERTS: 0 FIRING</span>
+            </div>
+            <div class="obs-controls">
+                <button class="pill active" data-metric="rps" type="button">RPC Throughput</button>
+                <button class="pill" data-metric="latency" type="button">mTLS p99</button>
+                <button class="pill" data-metric="cpu" type="button">Spot CPU</button>
+                <span style="color:var(--line-mid)">|</span>
+                <button class="pill obs-win active" data-win="5m" type="button">5m</button>
+                <button class="pill obs-win" data-win="15m" type="button">15m</button>
+                <button class="pill obs-win" data-win="1h" type="button">1h</button>
+            </div>
+        </div>
+        <div class="obs-grid">
+            <div class="obs-panel">
+                <div class="obs-panel-head">
+                    <span style="color:var(--text)" id="prom-panel-title">Consensys RPC &amp; P2P Throughput (req/s)</span>
+                    <span style="color:var(--text-dim)">hover chart to inspect · sim actions annotate live</span>
                 </div>
-                <div class="yaml-code">
-                    @templ.Raw(`<span class="yc"># zeljko.benovic.v1.yaml</span>
-<span class="yk">apiVersion</span>: <span class="yv">platform.zex.io/v1</span>
-<span class="yk">kind</span>: <span class="ya">Engineer</span>
-<span class="yk">metadata</span>:
-  <span class="yk">name</span>: <span class="ys">"Željko Benović"</span>
-  <span class="yk">namespace</span>: <span class="yv">consensys-linea</span>
-  <span class="yk">labels</span>:
-    <span class="yk">role</span>: <span class="yv">staff-platform-engineer</span>
-    <span class="yk">tier</span>: <span class="yv">production</span>
-<span class="yk">spec</span>:
-  <span class="yk">replicas</span>: <span class="yn">1</span>  <span class="yc"># irreplaceable</span>
-  <span class="yk">expertise</span>:
-    <span class="yd">-</span> <span class="yv">kubernetes</span>
-    <span class="yd">-</span> <span class="yv">devsecops</span>
-    <span class="yd">-</span> <span class="yv">gitops</span>
-    <span class="yd">-</span> <span class="yv">site-reliability</span>
-  <span class="yk">status</span>: <span class="yg">Running</span>`)
+                <div class="promql-bar"><span class="promql-tag">PromQL</span><span id="promql-expr">sum(rate(consensys_rpc_requests_total&#123;cluster="eks-prod"&#125;[1m]))</span></div>
+                <div class="prom-canvas-wrap"><canvas id="canvas-prom"></canvas><div class="prom-tooltip" id="prom-tooltip"></div></div>
+            </div>
+            <div class="obs-panel">
+                <div class="obs-panel-head"><span style="color:var(--text)">SLO &amp; Cluster Health</span><span style="color:var(--green)" id="obs-pods-ready">18/18 Pods Ready</span></div>
+                <div class="gauge-row">
+                    <div class="gauge-card">
+                        <svg class="gauge-svg" viewBox="0 0 100 62"><path d="M 10 54 A 40 40 0 0 1 90 54" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="8" stroke-linecap="round"/><path id="gauge-slo-arc" d="M 10 54 A 40 40 0 0 1 90 54" fill="none" stroke="#3ddc84" stroke-width="8" stroke-linecap="round" stroke-dasharray="126" stroke-dashoffset="2"/></svg>
+                        <div class="gauge-val" id="gauge-slo-val" style="color:var(--green)">99.99%</div>
+                        <div class="gauge-lbl">30d Availability SLO</div>
+                    </div>
+                    <div class="gauge-card">
+                        <svg class="gauge-svg" viewBox="0 0 100 62"><path d="M 10 54 A 40 40 0 0 1 90 54" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="8" stroke-linecap="round"/><path id="gauge-cpu-arc" d="M 10 54 A 40 40 0 0 1 90 54" fill="none" stroke="#00d9ff" stroke-width="8" stroke-linecap="round" stroke-dasharray="126" stroke-dashoffset="78"/></svg>
+                        <div class="gauge-val" id="gauge-cpu-val" style="color:var(--cyan)">38%</div>
+                        <div class="gauge-lbl">Karpenter Spot CPU</div>
+                    </div>
+                </div>
+                <div class="mini-bars">
+                    <div class="mbar-row"><div class="mbar-top"><span>Istio mTLS p99 Latency</span><span id="bar-lat-val" style="color:var(--cyan)">2.1 ms</span></div><div class="mbar-track"><div class="mbar-fill" id="bar-lat-fill" style="width:18%;background:var(--cyan);"></div></div></div>
+                    <div class="mbar-row"><div class="mbar-top"><span>Error Budget Burn Rate</span><span id="bar-burn-val" style="color:var(--green)">0.04x</span></div><div class="mbar-track"><div class="mbar-fill" id="bar-burn-fill" style="width:6%;background:var(--green);"></div></div></div>
+                    <div class="mbar-row"><div class="mbar-top"><span>WASM Render Budget (16.6ms)</span><span style="color:var(--cyan)">0.11 ms</span></div><div class="mbar-track"><div class="mbar-fill" style="width:3%;background:var(--cyan);"></div></div></div>
                 </div>
             </div>
+        </div>
+        <div class="loki-panel">
+            <div class="obs-panel-head">
+                <div style="display:flex;align-items:center;gap:8px;"><span style="color:var(--cyan)">LOKI</span><span style="color:var(--text-dim)">&#123;namespace="consensys", env="prod"&#125; |= ""</span></div>
+                <div style="display:flex;gap:5px;flex-wrap:wrap;">
+                    <button class="pill loki-flt active" data-flt="all" type="button">all</button>
+                    <button class="pill loki-flt" data-flt="warn" type="button">warn/err</button>
+                    <button class="pill loki-flt" data-flt="argocd" type="button">argocd</button>
+                    <button class="pill loki-flt" data-flt="mimir" type="button">mimir</button>
+                    <button class="pill loki-flt" data-flt="karpenter" type="button">karpenter</button>
+                    <button class="pill loki-flt" data-flt="incident" type="button">incident</button>
+                </div>
+            </div>
+            <div class="loki-stream" id="loki-stream"></div>
         </div>
     </div>
 
     <!-- NODEPOOLS (SKILLS) -->
-    <div class="home-section">
-        <div class="section-label"># kubectl get nodepools</div>
-        <div class="nodepools-grid">
-            for _, cat := range b.Skills {
-                <div class="nodepool-card">
-                    <div class="nodepool-header">
-                        <span class="nodepool-name">pool/<span style="text-transform:lowercase">{ strings.ToLower(cat.Category) }</span></span>
-                        <span class="nodepool-count">{ strconv.Itoa(len(cat.Items)) }/{ strconv.Itoa(len(cat.Items)) }</span>
-                    </div>
-                    <div class="nodepool-chips">
-                        for _, item := range cat.Items {
-                            <span class="chip">{ strings.ToLower(item) }</span>
+    <div class="sec-row">
+        <span># kubectl get nodepools</span>
+        <span style="color:var(--cyan)">{ strconv.Itoa(len(b.Skills)) } pools healthy</span>
+    </div>
+    <div class="grid-4">
+        for _, cat := range b.Skills {
+            <div class="card">
+                <div style="font-family:var(--font-mono);font-size:11px;color:var(--cyan);margin-bottom:9px;">
+                    pool/{ strings.ToLower(cat.Category) }
+                    <span style="float:right;color:var(--text-dim)">{ strconv.Itoa(len(cat.Items)) }/{ strconv.Itoa(len(cat.Items)) }</span>
+                </div>
+                <div style="display:flex;gap:4px;flex-wrap:wrap;">
+                    for _, item := range cat.Items {
+                        <span class="chip">{ strings.ToLower(item) }</span>
+                    }
+                </div>
+            </div>
+        }
+    </div>
+
+    <!-- DEPLOYMENTS (INTERACTIVE GITHUB PROJECTS PREVIEW) -->
+    <div class="sec-row">
+        <span># kubectl get deployments -l owner=zex</span>
+        <a href="/projects" class="sec-link">all { strconv.Itoa(len(b.Projects)) } workloads →</a>
+    </div>
+    <div class="grid-2">
+        for i, p := range b.Projects {
+            if i < 4 {
+                @ProjectCard(p)
+            }
+        }
+    </div>
+
+    <!-- LOG TAIL (RECENT BLOG POSTS) -->
+    <div class="sec-row">
+        <span># kubectl logs --tail=3 blog</span>
+        <a href="/blog" class="sec-link">all { strconv.Itoa(len(b.Posts)) } posts →</a>
+    </div>
+    <div class="blog-table">
+        for i, p := range b.Posts {
+            if i < 3 {
+                <a href={ templ.SafeURL(p.URL) } class="blog-tr">
+                    <div style="font-family:var(--font-mono);font-size:11px;color:var(--cyan)">{ p.Date.Format("2006-01-02") }</div>
+                    <div>
+                        <div class="btr-title">{ p.Title }</div>
+                        if p.Summary != "" {
+                            <div class="btr-sub">{ p.Summary }</div>
                         }
                     </div>
+                    <div><span class="chip">{ p.Tag }</span></div>
+                    <div style="font-family:var(--font-mono);font-size:11px;color:var(--text-dim)">{ p.ReadTime }</div>
+                    <div style="text-align:right;font-family:var(--font-mono);font-size:11px;color:var(--cyan)">read →</div>
+                </a>
+            }
+        }
+    </div>
+
+    <!-- CAREER GIT-LOG PREVIEW -->
+    <div class="sec-row">
+        <span># git log --graph --decorate career/</span>
+        <a href="/about" class="sec-link">describe full career →</a>
+    </div>
+    <div class="gitlog">
+        for i, j := range b.JobRoles {
+            if j.Env == "staging" {
+                <div class="gitlog-row staging-row">
+                    <span style="color:var(--amber)">* next-pr</span>
+                    <span><span class="env-badge env-staging"><span class="pulse-amber"></span>staging</span></span>
+                    <span style="color:var(--text)"><strong>{ j.Title }</strong> <span style="color:var(--amber)">— deployed to staging · awaiting prod promotion ✓</span></span>
+                    <span style="color:var(--amber);font-size:11px;">canary · soon™</span>
+                </div>
+            } else if j.Env == "prod" {
+                <div class="gitlog-row prod-row">
+                    <span style="color:var(--green)">* a9f4c12</span>
+                    <span><span class="env-badge env-prod"><span class="pulse"></span>prod · HEAD</span></span>
+                    <span style="color:var(--text)"><strong>{ j.Title }</strong> <span style="color:var(--text-dim)">(Multi-AZ EKS, ArgoCD GitOps, Karpenter -60%, HSM)</span></span>
+                    <span style="color:var(--green);font-size:11px;">{ j.Date }</span>
+                </div>
+            } else if i < 5 {
+                <div class="gitlog-row">
+                    <span style="color:var(--cyan)">* v{ strconv.Itoa(len(b.JobRoles) - i) }.0</span>
+                    <span><span class="env-badge env-arch">archived</span></span>
+                    <span style="color:var(--text)">{ j.Title }</span>
+                    <span style="color:var(--text-dim);font-size:11px;">{ j.Date }</span>
                 </div>
             }
-        </div>
+        }
     </div>
 
-    <!-- DEPLOYMENTS (PROJECTS PREVIEW) -->
-    <div class="home-section">
-        <div class="section-label-row">
-            <div class="section-label"># kubectl get deployments</div>
-            <a href="/projects" class="section-pill-link">all { strconv.Itoa(len(b.Projects)) } →</a>
-        </div>
-        <div class="deployments-grid">
-            for i, p := range b.Projects {
-                if i < 4 {
-                    <a href={ templ.SafeURL(p.ProjectURL) } class="project-card" target="_blank" rel="noopener noreferrer">
-                        <div class="project-card-top">
-                            <span><span class="project-kind">{ p.Kind }/</span><span class="project-name">{ p.Name }</span></span>
-                            if p.Stars > 0 {
-                                <span class="project-stars">★ { strconv.Itoa(p.Stars) }</span>
-                            }
-                        </div>
-                        <p class="project-desc">{ p.Description }</p>
-                        <div class="project-tags">
-                            for _, tag := range p.Tags {
-                                <span class="chip">{ strings.ToLower(tag) }</span>
-                            }
-                        </div>
-                    </a>
-                }
-            }
-        </div>
-    </div>
-
-    <!-- LOG TAIL (RECENT POSTS) -->
-    <div class="home-section">
-        <div class="section-label-row">
-            <div class="section-label"># kubectl logs --tail=3 blog</div>
-            <a href="/blog" class="section-pill-link">all posts →</a>
-        </div>
-        <div class="log-rows">
-            for i, p := range b.Posts {
-                if i < 3 {
-                    <a href={ templ.SafeURL(p.URL) } class="log-row">
-                        <span class="log-date">{ p.Date.Format("2006-01-02") }</span>
-                        <span class="log-title">{ p.Title }</span>
-                        <span class="chip">{ p.Tag }</span>
-                        <span class="log-arrow">→</span>
-                    </a>
-                }
-            }
-        </div>
-    </div>
-
-    @Footer(b)
-</div>
-
+</main>
+@Footer(b)
 <script>
 (function() {
     const start = new Date('2024-04-01T00:00:00Z');
@@ -155,18 +325,11 @@ templ Body(b Blog) {
         const m = Math.floor((diff % 3600000) / 60000);
         const s = Math.floor((diff % 60000) / 1000);
         const el = document.getElementById('uptime-tick');
-        if (el) el.textContent =
-            d + 'd ' +
-            String(h).padStart(2,'0') + 'h ' +
-            String(m).padStart(2,'0') + 'm ' +
-            String(s).padStart(2,'0') + 's';
+        if (el) el.textContent = d + 'd ' + String(h).padStart(2,'0') + 'h ' + String(m).padStart(2,'0') + 'm ' + String(s).padStart(2,'0') + 's';
     }
     tick();
     setInterval(tick, 1000);
-    // suppress unused import warning
-    void(0);
 })();
 </script>
 </body>
 }
-
